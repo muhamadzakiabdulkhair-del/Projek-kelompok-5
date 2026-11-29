@@ -1,6 +1,6 @@
 import type { ImageSourcePropType } from "react-native";
 
-export type Category = "Pod" | "Mod" | "Liquid" | "Coil" | "Aksesori";
+export type Category = "Pod" | "Mod" | "Liquid" | "Coil" | "Aksesoris";
 
 export type Product = {
   id: string;
@@ -18,14 +18,14 @@ export type Product = {
   fotoUrl?: string | null; // URL foto di Supabase Storage
 };
 
-export const CATEGORIES: Category[] = ["Pod", "Mod", "Liquid", "Coil", "Aksesori"];
+export const CATEGORIES: Category[] = ["Pod", "Mod", "Liquid", "Coil", "Aksesoris"];
 
 export const CATEGORY_IMAGES: Record<Category, ImageSourcePropType> = {
   Pod: require("../../assets/images/Pod.png"),
   Mod: require("../../assets/images/Mod.png"),
   Liquid: require("../../assets/images/Liquid.png"),
   Coil: require("../../assets/images/Coil.png"),
-  Aksesori: require("../../assets/images/Coil.png"),
+  Aksesoris: require("../../assets/images/Coil.png"),
 };
 
 // Data dummy (UTS tidak menilai pengolahan data).
@@ -61,13 +61,13 @@ export const PRODUCTS: Product[] = [
     description: "Mod tahan air dan benturan (IP68) dengan dukungan dual baterai 18650. Cocok untuk penggunaan harian yang berat.",
   },
   {
-    id: "7", name: "Kapas Cotton Bacon", sub: "Aksesori", category: "Aksesori",
-    price: 35000, purchasePrice: 20000, isActive: true, stock: 0, rating: 4.5, reviews: 28, image: CATEGORY_IMAGES.Aksesori,
+    id: "7", name: "Kapas Cotton Bacon", sub: "Aksesori", category: "Aksesoris",
+    price: 35000, purchasePrice: 20000, isActive: true, stock: 0, rating: 4.5, reviews: 28, image: CATEGORY_IMAGES.Aksesoris,
     description: "Kapas organik untuk rebuildable atomizer. Daya serap tinggi dan tidak meninggalkan rasa.",
   },
   {
-    id: "8", name: "Cartridge Pod Pengganti", sub: "Isi 2 pcs", category: "Aksesori",
-    price: 60000, purchasePrice: 35000, isActive: true, stock: 25, rating: 4.4, reviews: 33, image: CATEGORY_IMAGES.Aksesori,
+    id: "8", name: "Cartridge Pod Pengganti", sub: "Isi 2 pcs", category: "Aksesoris",
+    price: 60000, purchasePrice: 35000, isActive: true, stock: 25, rating: 4.4, reviews: 33, image: CATEGORY_IMAGES.Aksesoris,
     description: "Cartridge pod pengganti isi 2 pcs untuk seri Caliburn. Pasang tanpa alat.",
   },
 ];

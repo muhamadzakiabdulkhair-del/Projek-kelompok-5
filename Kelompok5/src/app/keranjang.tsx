@@ -58,7 +58,7 @@ function CartItemRow({
       {/* Gambar produk */}
       <View style={styles.thumb}>
         <Image
-          source={product.image}
+          source={product.fotoUrl ? { uri: product.fotoUrl } : product.image}
           style={styles.thumbImg}
           resizeMode="contain"
         />
