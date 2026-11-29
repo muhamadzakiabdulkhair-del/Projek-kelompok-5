@@ -4,5 +4,5 @@
   "n_test_users": 20,
   "n_users": 22,
   "n_items": 5,
-  "data_source": "k5_recommender/data.csv"
+  "data_source": "D:\\Projek-kelompok-5\\k5_recommender\\data.csv"
 }
