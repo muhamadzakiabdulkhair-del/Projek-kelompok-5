@@ -179,7 +179,7 @@ export default function ProdukDetailScreen() {
         <View
           style={[
             styles.hero,
-            product.fotoUrl ? styles.heroCover : styles.heroLocal,
+            styles.heroLocal,
           ]}
         >
           {heroContent}
@@ -313,8 +313,8 @@ const styles = StyleSheet.create({
   badgeText: { color: colors.white, fontSize: 9, fontWeight: "800" },
 
   hero: {
-    height: 220,
-    backgroundColor: colors.tint,
+    height: 260,
+    backgroundColor: colors.surface,
     borderRadius: radius.lg,
     alignItems: "center",
     justifyContent: "center",
@@ -327,7 +327,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
-  heroCover: { padding: 0 }, // foto dari Storage: full cover tanpa padding
   heroImg: { width: "100%", height: "100%" },
 
   card: {

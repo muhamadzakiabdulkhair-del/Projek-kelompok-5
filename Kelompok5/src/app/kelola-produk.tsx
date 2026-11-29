@@ -340,7 +340,7 @@ export default function KelolaProdukScreen() {
             <View style={[styles.row, !p.isActive && styles.inactiveRow]}>
               <View style={styles.imgWrap}>
                 {p.fotoUrl ? (
-                  <Image source={{ uri: p.fotoUrl }} style={styles.img} resizeMode="cover" />
+                  <Image source={{ uri: p.fotoUrl }} style={styles.img} resizeMode="contain" />
                 ) : (
                   <Image source={p.image} style={styles.img} resizeMode="contain" />
                 )}
@@ -549,7 +549,8 @@ const styles = StyleSheet.create({
   inactiveRow: { opacity: 0.72 },
   imgWrap: {
     width: 70, height: 70, borderRadius: radius.md,
-    backgroundColor: colors.tint, alignItems: "center", justifyContent: "center", padding: 6,
+    backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border,
+    alignItems: "center", justifyContent: "center", padding: 4, overflow: "hidden",
   },
   img: { width: "100%", height: "100%" },
   info: { flex: 1, gap: 1 },
