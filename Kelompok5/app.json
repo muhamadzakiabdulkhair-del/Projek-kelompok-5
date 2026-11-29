@@ -21,7 +21,7 @@
       "package": "com.kelompok5.vapestore"
     },
     "web": {
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
