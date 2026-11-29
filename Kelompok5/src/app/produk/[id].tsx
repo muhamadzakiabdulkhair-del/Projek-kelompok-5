@@ -155,7 +155,7 @@ export default function ProdukDetailScreen() {
     <Image
       source={{ uri: product.fotoUrl }}
       style={styles.heroImg}
-      resizeMode="cover"
+      resizeMode="contain"
     />
   ) : (
     <Image source={product.image} style={styles.heroImg} resizeMode="contain" />
