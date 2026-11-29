@@ -10,4 +10,4 @@
 
 ## kelola pesanan di karyawan ##
 
-hasil_penambahan_produk/kelola_pesanan.gif
+![alt text](hasil_penambahan_produk/kelola_pesanan.gif)
