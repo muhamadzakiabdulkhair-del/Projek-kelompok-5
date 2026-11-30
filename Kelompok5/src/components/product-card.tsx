@@ -15,9 +15,9 @@ export function ProductCard({ product, onPress, onAdd, style }: Props) {
   const soldOut = product.stock <= 0;
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [styles.card, pressed && styles.pressed, style]}>
-      <View style={[styles.imgWrap, !product.fotoUrl && styles.imgWrapLocal]}>
+      <View style={styles.imgWrap}>
         {product.fotoUrl ? (
-          <Image source={{ uri: product.fotoUrl }} style={styles.imgCover} resizeMode="cover" />
+          <Image source={{ uri: product.fotoUrl }} style={styles.img} resizeMode="contain" />
         ) : (
           <Image source={product.image} style={styles.img} resizeMode="contain" />
         )}
@@ -56,11 +56,13 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: colors.border, overflow: "hidden",
   },
   pressed: { opacity: 0.9 },
-  imgWrap: { height: 130, backgroundColor: colors.tint, alignItems: "center", justifyContent: "center", padding: 12, overflow: "hidden" },
-  // Foto bawaan berlatar putih: samakan latar agar tidak tampak kotak di dalam kotak
-  imgWrapLocal: { backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.border },
-  img:     { width: "100%", height: "100%" },
-  imgCover:{ width: "100%", height: "100%", margin: -12 }, // full bleed untuk foto Storage
+  // Kotak foto persegi (1:1), latar putih, foto ditampilkan utuh tanpa terpotong
+  imgWrap: {
+    aspectRatio: 1, backgroundColor: colors.surface,
+    alignItems: "center", justifyContent: "center", padding: 10, overflow: "hidden",
+    borderBottomWidth: 1, borderBottomColor: colors.border,
+  },
+  img: { width: "100%", height: "100%" },
   soldBadge: {
     position: "absolute", top: 8, left: 8, backgroundColor: colors.danger,
     borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3,
