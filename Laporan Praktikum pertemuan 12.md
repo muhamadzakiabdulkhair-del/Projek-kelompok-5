@@ -1,4 +1,4 @@
-# LAPORAN PRAKTIKUM PERTEMUAN 11
+# LAPORAN PRAKTIKUM PERTEMUAN 12
 ## IMPLEMENTASI AI REKOMENDASI PRODUK PADA APLIKASI VAPESTORE
 
 **Nama Proyek:** VapeStore  
@@ -14,8 +14,8 @@
 | No. | Nama Anggota | NIM | Tugas |
 |---|---|---|---|
 | 1 | Khajizatu Shidqiyah | 2488010044 | Pengembangan katalog produk dan pengujian aplikasi |
-| 2 | Wahyu Ramdhani | 24880100 | Pengelolaan repository dan konfigurasi proyek |
-| 3 | Faqih Huddin SM. | 24880100 | Penyusunan dokumentasi dan README |
+| 2 | Wahyu Ramdhani | 2488010031 | Pengelolaan repository dan konfigurasi proyek |
+| 3 | Faqih Huddin SM. | 2488010061 | Penyusunan dokumentasi dan README |
 | 4 | Naula Alfiyatul Fauziyyah | 2488010063 | Pengujian fitur AI dan dokumentasi hasil pengujian |
 | 5 | M. Zaki Abdul Khoir | 2488010053 | Membuat FItur AI |
 
