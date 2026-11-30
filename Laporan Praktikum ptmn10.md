@@ -30,6 +30,9 @@
 
 ![alt text](hasil_tes_login/hasil_4.gif)
 
+## Login pelanggan menggunakan akun google
+![alt text](hasil_tes_login/login pke akun google.gif)
+
 ## Login owner: akan ke dashboard owner
 
 ![alt text](hasil_tes_login/hasil_5.gif)
