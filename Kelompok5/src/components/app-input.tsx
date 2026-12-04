@@ -17,6 +17,7 @@ import type { IconName } from "@/types/icon";
 type Props = TextInputProps & {
   label?: string;
   error?: string;
+  hint?: string;
   icon?: IconName;
   containerStyle?: StyleProp<ViewStyle>;
 };
@@ -25,6 +26,7 @@ type Props = TextInputProps & {
 export function AppInput({
   label,
   error,
+  hint,
   icon,
   secureTextEntry,
   containerStyle,
@@ -69,6 +71,8 @@ export function AppInput({
           <Ionicons name="alert-circle" size={13} color={colors.danger} />
           <Text style={styles.errorText}>{error}</Text>
         </View>
+      ) : hint ? (
+        <Text style={styles.hintText}>{hint}</Text>
       ) : null}
     </View>
   );
@@ -98,4 +102,5 @@ const styles = StyleSheet.create({
   },
   errorRow: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 5 },
   errorText: { fontSize: 11, color: colors.danger, fontWeight: "600" },
+  hintText: { fontSize: 11, color: colors.muted, marginTop: 5 },
 });
