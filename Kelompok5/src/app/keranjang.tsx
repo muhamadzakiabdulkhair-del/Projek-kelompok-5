@@ -25,6 +25,7 @@ import { useOrders } from "@/context/orders";
 import { type Order } from "@/data/orders";
 import { formatRupiah } from "@/data/products";
 import { catatInteraksi } from "@/services/interactionService";
+import { kurangiStok } from "@/services/productService";
 
 const ONGKOS_KIRIM = 15_000;
 
@@ -181,7 +182,9 @@ export default function KeranjangScreen() {
 
     try {
       setLoading(true);
-      const saved = await addOrder(buildOrder()); // id (INV-xxxx) dari database
+      const saved = await addOrder(buildOrder());
+      // Kurangi stok produk di Supabase
+      await kurangiStok(lines.map((l) => ({ id: l.product.id, qty: l.qty })));
       lines.forEach((l) => catatInteraksi(l.product.id, "beli"));
       setLoading(false);
 
