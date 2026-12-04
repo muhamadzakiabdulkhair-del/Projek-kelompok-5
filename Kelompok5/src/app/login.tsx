@@ -12,6 +12,7 @@ type Tab = "login" | "register";
 type RegErrors = {
   name?: string;
   email?: string;
+  tglLahir?: string;
   password?: string;
   confirm?: string;
 };
@@ -24,11 +25,38 @@ export default function LoginScreen() {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [tglLahir, setTglLahir] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [errors, setErrors] = useState<RegErrors>({});
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Hitung umur dari string DD/MM/YYYY
+  function hitungUmur(tgl: string): number | null {
+    const parts = tgl.split("/");
+    if (parts.length !== 3) return null;
+    const [d, m, y] = parts.map(Number);
+    if (!d || !m || !y || y < 1900) return null;
+    const lahir = new Date(y, m - 1, d);
+    if (isNaN(lahir.getTime())) return null;
+    const today = new Date();
+    let umur = today.getFullYear() - lahir.getFullYear();
+    const belumUlangTahun =
+      today.getMonth() < lahir.getMonth() ||
+      (today.getMonth() === lahir.getMonth() && today.getDate() < lahir.getDate());
+    if (belumUlangTahun) umur--;
+    return umur;
+  }
+
+  // Format input tanggal otomatis: 01/01/2000
+  function handleTglLahir(text: string) {
+    const digits = text.replace(/\D/g, "").slice(0, 8);
+    let formatted = digits;
+    if (digits.length > 2) formatted = digits.slice(0, 2) + "/" + digits.slice(2);
+    if (digits.length > 4) formatted = digits.slice(0, 2) + "/" + digits.slice(2, 4) + "/" + digits.slice(4);
+    setTglLahir(formatted);
+  }
 
   async function register() {
     const e: RegErrors = {};
@@ -36,6 +64,17 @@ export default function LoginScreen() {
     if (!email.trim()) e.email = "Email wajib diisi.";
     else if (!EMAIL_REGEX.test(email.trim()))
       e.email = "Format email belum benar.";
+    // Validasi tanggal lahir
+    if (!tglLahir.trim()) {
+      e.tglLahir = "Tanggal lahir wajib diisi.";
+    } else {
+      const umur = hitungUmur(tglLahir);
+      if (umur === null) {
+        e.tglLahir = "Format tanggal tidak valid. Gunakan DD/MM/YYYY.";
+      } else if (umur < 18) {
+        e.tglLahir = `Kamu harus berusia minimal 18 tahun untuk mendaftar. (Usia kamu: ${umur} tahun)`;
+      }
+    }
     if (!password) e.password = "Kata sandi wajib diisi.";
     else if (password.length < 8) e.password = "Minimal 8 karakter.";
     if (confirm !== password) e.confirm = "Konfirmasi kata sandi tidak cocok.";
@@ -126,6 +165,16 @@ export default function LoginScreen() {
             keyboardType="email-address"
             autoCapitalize="none"
             error={errors.email}
+          />
+          <AppInput
+            label="Tanggal lahir"
+            icon="calendar-outline"
+            placeholder="DD/MM/YYYY"
+            value={tglLahir}
+            onChangeText={handleTglLahir}
+            keyboardType="numeric"
+            error={errors.tglLahir}
+            hint="Minimal usia 18 tahun untuk mendaftar"
           />
           <AppInput
             label="Kata sandi"
