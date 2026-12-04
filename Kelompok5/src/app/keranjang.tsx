@@ -58,7 +58,7 @@ function CartItemRow({
       {/* Gambar produk */}
       <View style={styles.thumb}>
         <Image
-          source={product.image}
+          source={product.fotoUrl ? { uri: product.fotoUrl } : product.image}
           style={styles.thumbImg}
           resizeMode="contain"
         />
@@ -140,6 +140,7 @@ export default function KeranjangScreen() {
   const { profil } = useAuth();
   const [payment, setPayment] = useState<PaymentMethod>("TRANSFER_BANK");
   const [loading, setLoading] = useState(false);
+  const [konfirmasiUmur, setKonfirmasiUmur] = useState(false);
 
   const ongkir = lines.length > 0 ? ONGKOS_KIRIM : 0;
   const grandTotal = total + ongkir;
@@ -173,7 +174,7 @@ export default function KeranjangScreen() {
   }
 
   const handleCheckout = async () => {
-    if (lines.length === 0) return;
+    if (lines.length === 0 || !konfirmasiUmur) return;
 
     const payLabel =
       PAYMENT_OPTIONS.find((p) => p.key === payment)?.label ?? payment;
@@ -249,13 +250,16 @@ export default function KeranjangScreen() {
       </View>
 
       {/* Tombol checkout */}
-      <DisclaimerUsia />
+      <DisclaimerUsia
+        disetujui={konfirmasiUmur}
+        onUbah={setKonfirmasiUmur}
+      />
 
       <AppButton
         label="Buat Pesanan"
         icon="checkmark-circle"
         loading={loading}
-        disabled={lines.length === 0 || loading}
+        disabled={lines.length === 0 || loading || !konfirmasiUmur}
         onPress={handleCheckout}
         style={styles.checkoutBtn}
       />
