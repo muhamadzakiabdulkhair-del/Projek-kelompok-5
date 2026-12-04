@@ -105,7 +105,24 @@ export async function updateProduct(
   return rowToProduct(data as ProductRow);
 }
 
-// ─── DELETE (soft: nonaktifkan) ───────────────────────────────────────────────
+// ─── UPDATE STOK saat checkout ───────────────────────────────────────────────
+
+/**
+ * Kurangi stok produk setelah checkout berhasil.
+ * Memakai RPC Supabase agar atomic (tidak race condition).
+ */
+export async function kurangiStok(
+  items: { id: string; qty: number }[],
+): Promise<void> {
+  // Jalankan satu per satu — Supabase free tier tidak mendukung batch RPC
+  for (const item of items) {
+    const { error } = await supabase.rpc("kurangi_stok_produk", {
+      p_id: item.id,
+      p_qty: item.qty,
+    });
+    if (error) throw new Error(`Gagal kurangi stok ${item.id}: ${error.message}`);
+  }
+}
 
 /** Nonaktifkan produk (is_active = false) alih-alih hapus permanen */
 export async function deactivateProduct(id: string): Promise<void> {

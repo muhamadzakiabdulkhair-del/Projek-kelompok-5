@@ -25,6 +25,7 @@ import { useOrders } from "@/context/orders";
 import { type Order } from "@/data/orders";
 import { formatRupiah } from "@/data/products";
 import { catatInteraksi } from "@/services/interactionService";
+import { kurangiStok } from "@/services/productService";
 
 const ONGKOS_KIRIM = 15_000;
 
@@ -140,6 +141,7 @@ export default function KeranjangScreen() {
   const { profil } = useAuth();
   const [payment, setPayment] = useState<PaymentMethod>("TRANSFER_BANK");
   const [loading, setLoading] = useState(false);
+  const [konfirmasiUmur, setKonfirmasiUmur] = useState(false);
 
   const ongkir = lines.length > 0 ? ONGKOS_KIRIM : 0;
   const grandTotal = total + ongkir;
@@ -173,14 +175,16 @@ export default function KeranjangScreen() {
   }
 
   const handleCheckout = async () => {
-    if (lines.length === 0) return;
+    if (lines.length === 0 || !konfirmasiUmur) return;
 
     const payLabel =
       PAYMENT_OPTIONS.find((p) => p.key === payment)?.label ?? payment;
 
     try {
       setLoading(true);
-      const saved = await addOrder(buildOrder()); // id (INV-xxxx) dari database
+      const saved = await addOrder(buildOrder());
+      // Kurangi stok produk di Supabase
+      await kurangiStok(lines.map((l) => ({ id: l.product.id, qty: l.qty })));
       lines.forEach((l) => catatInteraksi(l.product.id, "beli"));
       setLoading(false);
 
@@ -249,13 +253,16 @@ export default function KeranjangScreen() {
       </View>
 
       {/* Tombol checkout */}
-      <DisclaimerUsia />
+      <DisclaimerUsia
+        disetujui={konfirmasiUmur}
+        onUbah={setKonfirmasiUmur}
+      />
 
       <AppButton
         label="Buat Pesanan"
         icon="checkmark-circle"
         loading={loading}
-        disabled={lines.length === 0 || loading}
+        disabled={lines.length === 0 || loading || !konfirmasiUmur}
         onPress={handleCheckout}
         style={styles.checkoutBtn}
       />
