@@ -55,6 +55,14 @@ VapeStore adalah aplikasi e-commerce mobile untuk produk vape. Aplikasi dibuat d
 - Saat pertama dibuka: halaman login tampil dengan tab **Masuk** dan **Daftar**.
 - Versi web: alamat situs dibagikan oleh tim pengembang.
 
+Bila gagal:
+
+- APK tidak bisa dipasang: izinkan pemasangan dari sumber tidak dikenal, lalu unduh ulang berkasnya dan coba lagi. [belum teruji]
+- Di BlueStacks berkas tidak terpasang: seret ulang APK ke jendela emulator. [belum teruji]
+- Aplikasi terpasang tetapi tidak terbuka: pastikan yang dipasang adalah APK build (profil preview), bukan Expo Go. [belum teruji]
+
+Masalah lain: bagian 6.
+
 ## 1.2 Tiga peran pengguna
 
 | Peran | Siapa | Menu bawah |
@@ -86,7 +94,15 @@ Akun karyawan dibuat oleh owner (lihat bagian 5.3). Pelanggan mendaftar sendiri:
 4. Buka email Anda, lalu klik tautan verifikasi dari VapeStore.
 5. Kembali ke aplikasi, lalu masuk (bagian 2.2).
 
-Pendaftaran ditolak bila ada kolom kosong, format email salah, kata sandi kurang dari 8 karakter, konfirmasi tidak cocok, atau umur di bawah 18 tahun. Jika gagal, lihat bagian 6.
+Pendaftaran ditolak bila ada kolom kosong, format email salah, kata sandi kurang dari 8 karakter, konfirmasi tidak cocok, atau umur di bawah 18 tahun.
+
+Bila gagal:
+
+- Pesan "Kamu harus berusia minimal 18 tahun untuk mendaftar. (Usia kamu: N tahun)": aplikasi hanya untuk pengguna 18 tahun ke atas, jadi pendaftaran tidak bisa dilanjutkan.
+- Kolom kosong, format email salah, kata sandi kurang dari 8 karakter, atau konfirmasi tidak cocok: perbaiki kolom yang menampilkan pesan kesalahan, lalu tekan **Daftar** lagi.
+- Tidak bisa masuk setelah mendaftar: email belum diverifikasi. Buka email, klik tautan verifikasi, lalu masuk (bagian 2.2).
+
+Masalah lain: bagian 6.
 
 Halaman login, tab Masuk
 
@@ -108,7 +124,18 @@ Pesan penolakan karena umur di bawah 18 tahun
 2. Isi **Email** dan **Kata sandi**, lalu tekan **Masuk**.
 3. Atau tekan **Masuk dengan Google** lalu pilih akun Google Anda.
 
-Akun baru lewat Google otomatis menjadi pelanggan. Jika gagal, lihat bagian 6.
+Akun baru lewat Google otomatis menjadi pelanggan.
+
+Bila gagal:
+
+- "Email atau kata sandi salah.": periksa ejaan email dan kata sandi. Pesan yang sama muncul bila email belum terdaftar.
+- "Email belum diverifikasi. Cek kotak masuk email kamu.": buka email, klik tautan verifikasi dari VapeStore, periksa juga folder spam, lalu masuk lagi.
+- "Akun nonaktif. Hubungi owner.": akun Anda dinonaktifkan. Hubungi owner.
+- "Profil akun tidak ditemukan. Hubungi owner.": hubungi owner.
+- Lupa kata sandi: hubungi owner untuk reset (bagian 5.3, **Reset Password**).
+- Masuk dengan Google gagal dengan pesan yang berakhir "Hubungi pengembang": catat pesannya dan laporkan ke tim pengembang. [belum teruji]
+
+Masalah lain: bagian 6.
 
 ## 2.3 Mengelola profil
 
@@ -119,10 +146,18 @@ Buka tab **Profil**. Menu yang tersedia:
 | Menu | Fungsi |
 |---|---|
 | Edit Profil | Mengubah foto, **Nama Lengkap**, dan **Nomor Telepon (opsional)**, lalu tekan **Simpan** (atau **Batal**). Foto dapat dipilih dari galeri dan dapat dihapus. |
+| Ubah Kata Sandi | Mengganti kata sandi akun. Bila lupa kata sandi lama, hubungi owner untuk reset. [belum teruji] |
 | Notifikasi | Melihat pemberitahuan (lihat bagian 2.4). |
 | Tentang VapeStore | Informasi aplikasi. |
 | Syarat & Ketentuan | Aturan pemakaian aplikasi. |
 | Keluar | Mengakhiri sesi dan kembali ke halaman login. |
+
+Bila gagal:
+
+- Foto profil tidak tersimpan dengan pesan "Penyimpanan foto belum siap. Hubungi pengembang aplikasi.": penyimpanan foto di server belum siap. Hubungi tim pengembang.
+- Lupa kata sandi lama saat memakai **Ubah Kata Sandi**: hubungi owner untuk mereset kata sandi akun.
+
+Masalah lain: bagian 6.
 
 Menu Profil
 
@@ -140,6 +175,13 @@ Buka **Profil**, lalu pilih **Notifikasi**. Notifikasi muncul langsung tanpa per
 
 - **Tandai semua dibaca** menandai semua notifikasi sebagai sudah dibaca.
 - Satu notifikasi dapat dihapus. Aplikasi akan meminta konfirmasi "Hapus notifikasi?".
+
+Bila gagal:
+
+- Muncul pesan "Gagal menghapus": notifikasi belum terhapus. Periksa koneksi internet, lalu coba lagi.
+- Muncul pesan "Terjadi kesalahan.": periksa koneksi internet, lalu buka ulang halaman Notifikasi. [belum teruji]
+
+Masalah lain: bagian 6.
 
 Halaman Notifikasi
 
@@ -162,6 +204,13 @@ Tab **Beranda** menampilkan:
 
 Ketuk satu produk untuk membuka halamannya. Di sana tampil detail, harga, dan stok, dan produk dapat ditambahkan ke keranjang. Setiap kali Anda membuka detail produk, aplikasi mencatatnya sebagai satu interaksi untuk fitur rekomendasi (bagian 3.2).
 
+Bila gagal:
+
+- Produk tidak muncul: pilih kategori **Semua** dan kosongkan kolom cari. Produk yang dinonaktifkan staf tidak tampil di katalog.
+- Muncul pesan "Produk ini mungkin sudah dihapus atau tidak aktif.": produk itu sudah dinonaktifkan. Kembali ke Beranda dan pilih produk lain.
+
+Masalah lain: bagian 6.
+
 Beranda pelanggan
 
 <img src="screenshot/07-beranda.png" alt="Beranda pelanggan" width="300">
@@ -172,9 +221,13 @@ Detail produk
 
 ## 3.2 Rekomendasi untuk Kamu
 
-**Tujuan:** melihat produk yang cocok untuk Anda. **Prasyarat:** masuk sebagai pelanggan, kategori **Semua**, kolom cari kosong.
+**Tujuan:** melihat produk yang cocok untuk Anda. **Prasyarat:** masuk sebagai pelanggan.
 
-Di Beranda, di bawah banner, aplikasi dapat menampilkan satu dari dua bagian:
+1. Buka tab **Beranda**.
+2. Pilih kategori **Semua** dan pastikan kolom cari kosong.
+3. Lihat bagian di bawah banner.
+
+Yang terlihat: di bawah banner, aplikasi menampilkan satu dari dua bagian:
 
 | Bagian | Muncul bila | Keterangan |
 |---|---|---|
@@ -182,6 +235,15 @@ Di Beranda, di bawah banner, aplikasi dapat menampilkan satu dari dua bagian:
 | **Produk Terpopuler** | Anda belum punya riwayat | Cadangan berisi produk yang paling diminati |
 
 Bagian ini **hanya muncul bagi pelanggan yang sudah masuk**, saat kategori **Semua** dipilih dan kolom cari kosong. Pengunjung yang belum masuk tidak melihatnya.
+
+Rekomendasi tidak langsung berubah setelah Anda membuka produk, karena dihitung lewat skrip yang dijalankan tim (lihat bagian 8).
+
+Bila gagal:
+
+- Bagian rekomendasi tidak tampil: pastikan sudah masuk sebagai pelanggan, kategori **Semua** dipilih, dan kolom cari kosong.
+- Yang tampil **Produk Terpopuler**, bukan **Rekomendasi untuk Kamu**: Anda belum punya riwayat. Rekomendasi pribadi baru muncul setelah ada riwayat dan tim menjalankan skripnya (bagian 8).
+
+Masalah lain: bagian 6.
 
 Bagian rekomendasi di beranda
 
@@ -205,6 +267,13 @@ Tombol **Buat Pesanan** tidak aktif bila keranjang kosong atau pernyataan usia b
 
 Pilihan metode pembayaran saat ini hanya dicatat pada pesanan. Pembayaran belum diproses oleh penyedia pembayaran.
 
+Bila gagal:
+
+- Tombol **Buat Pesanan** tidak aktif: tambahkan produk ke keranjang dan centang pernyataan usia.
+- Muncul pesan "Terjadi kesalahan." atau pesan lain dari server saat membuat pesanan: periksa koneksi internet, lalu tekan **Buat Pesanan** lagi. Cek dulu di tab **Pesanan** apakah pesanan sudah terbentuk supaya tidak ada pesanan ganda. [belum teruji]
+
+Masalah lain: bagian 6.
+
 Keranjang, metode pembayaran, dan pernyataan usia
 
 <img src="screenshot/10-keranjang.png" alt="Keranjang, metode pembayaran, dan pernyataan usia" width="300">
@@ -221,7 +290,17 @@ Tab **Pesanan** menampilkan semua pesanan Anda beserta tanggal, metode pembayara
 | Diproses | Toko sedang memproses pesanan. |
 | Selesai | Pesanan sudah selesai. |
 
+Pada pesanan **Transfer Bank** atau **QRIS** yang berstatus **Menunggu Bayar**, tampil juga info cara bayar. Info ini tidak tampil untuk pesanan Tunai (COD).
+
 Pada pesanan berstatus **Menunggu Bayar**, tersedia tombol **Konfirmasi Pembayaran via WhatsApp** yang membuka WhatsApp ke toko. Setiap perubahan status akan sampai sebagai notifikasi.
+
+Bila gagal:
+
+- Tombol **Konfirmasi Pembayaran via WhatsApp** tidak membuka WhatsApp: pasang WhatsApp di perangkat, lalu ketuk tombolnya lagi. [belum teruji]
+- Pesanan tidak terlihat: periksa penyaring status yang sedang aktif, lalu pilih **Semua**. [belum teruji]
+- Muncul pesan "Terjadi kesalahan.": periksa koneksi internet, lalu buka ulang tab **Pesanan**. [belum teruji]
+
+Masalah lain: bagian 6.
 
 Daftar pesanan pelanggan
 
@@ -242,6 +321,13 @@ Karyawan masuk dengan akun yang dibuat owner. Menu bawah: **Produk**, **Pesanan*
 3. Pada pesanan **Diproses**, tekan **Selesaikan** untuk mengubahnya menjadi **Selesai**.
 
 Urutan status selalu maju satu tahap, dan pelanggan menerima notifikasi setiap kali status berubah (lihat bagian 2.4).
+
+Bila gagal:
+
+- Status tidak berubah atau muncul pesan "Terjadi kesalahan.": tunggu prosesnya selesai dan jangan ketuk dua kali. Periksa koneksi internet, lalu coba lagi. [belum teruji]
+- Pesanan tidak terlihat: periksa penyaring status yang sedang aktif.
+
+Masalah lain: bagian 6.
 
 Pesanan di sisi karyawan
 
@@ -268,9 +354,16 @@ Buka tab **Produk** (**Kelola Produk**).
 
 **Mengubah produk:** ketuk produk di daftar, ubah isinya, lalu simpan. **Batal** menutup form tanpa menyimpan.
 
-**Menghapus produk:** produk yang dihapus sebenarnya **dinonaktifkan**. Datanya tetap ada di database, tetapi tidak lagi tampil di katalog pelanggan.
+**Menonaktifkan produk:** ketuk **Nonaktifkan** pada produk, lalu konfirmasi dengan **Nonaktifkan** pada dialog "Nonaktifkan [nama produk]? Produk tidak akan tampil di katalog pelanggan." Produk tidak dihapus: datanya tetap ada di database dan statusnya tampil **Nonaktif**. Untuk menampilkannya lagi, ketuk **Aktifkan**. [belum teruji]
 
 Daftar produk dapat dicari dan disaring menurut kategori.
+
+Bila gagal:
+
+- Form tidak mau disimpan: periksa nama, harga, dan stok. Isian yang tidak wajar ditolak.
+- Produk tidak tampil di katalog pelanggan: periksa statusnya di **Kelola Produk**. Produk berstatus **Nonaktif** tidak tampil. Ketuk **Aktifkan** untuk menampilkannya lagi. [belum teruji]
+
+Masalah lain: bagian 6.
 
 Daftar Kelola Produk
 
@@ -290,10 +383,17 @@ Owner memiliki lima menu: **Dashboard**, **Produk**, **Laporan**, **AI**, dan **
 
 **Tujuan:** melihat ringkasan toko. **Prasyarat:** masuk sebagai owner. Data masih contoh.
 
-- **Dashboard** menampilkan ringkasan toko, termasuk statistik dan grafik penjualan, serta dua pintasan: **Kelola Karyawan** dan **Kelola Pelanggan**.
-- **Laporan** menampilkan laporan penjualan.
+1. Ketuk tab **Dashboard**.
+2. Lihat ringkasan toko, termasuk statistik dan grafik penjualan. Di sana ada dua pintasan: **Kelola Karyawan** dan **Kelola Pelanggan**.
+3. Ketuk tab **Laporan** untuk melihat laporan penjualan.
 
 **Catatan:** statistik, grafik, dan laporan penjualan saat ini memakai **data contoh**, belum data pesanan yang tersimpan. Daftar produk dan stoknya sudah diambil dari database.
+
+Bila gagal:
+
+- Statistik, grafik, atau laporan tidak sesuai pesanan yang Anda buat: itu bukan kesalahan, karena Dashboard dan Laporan masih memakai data contoh (bagian 8). Jangan dibaca sebagai hasil penjualan.
+
+Masalah lain: bagian 6.
 
 Dashboard owner
 
@@ -308,13 +408,18 @@ Halaman Laporan
 
 **Tujuan:** memantau model rekomendasi. **Prasyarat:** masuk sebagai owner.
 
-Tab **AI** menampilkan **Model AI: Rekomendasi Produk Personal**:
+1. Ketuk tab **AI**.
+2. Baca judul **Model AI: Rekomendasi Produk Personal** dan badge status: **Aktif** bila model sudah dilatih, atau **Belum Dilatih**.
+3. Lihat jumlah interaksi yang dipakai dan daftar produk populer.
+4. Baca keterangan sumber data. Bila tertulis **Data sintetis**, model masih dilatih dengan data buatan dan perlu dilatih ulang dengan data nyata.
+5. Baca nilai evaluasi (P@5 dan R@5) sebagai ukuran awal saja. Dengan katalog yang kecil, kedua nilai itu bisa selalu sama untuk model apa pun, jadi jangan dibaca sebagai akurasi akhir.
 
-- Badge status: **Aktif** bila model sudah dilatih, atau **Belum Dilatih**.
-- Jumlah interaksi yang dipakai, dan daftar produk populer.
-- Keterangan sumber data. Bila tertulis **Data sintetis**, model masih dilatih dengan data buatan dan perlu dilatih ulang dengan data nyata.
+Bila gagal:
 
-Nilai evaluasi (P@5 dan R@5) pada halaman ini adalah ukuran awal. Dengan katalog yang kecil, kedua nilai itu bisa selalu sama untuk model apa pun, jadi jangan dibaca sebagai akurasi akhir.
+- Badge **Belum Dilatih**: model belum dilatih. Minta tim menjalankan pelatihannya.
+- Keterangan **Data sintetis**: model masih memakai data buatan, jadi hasilnya bukan akurasi sungguhan.
+
+Masalah lain: bagian 6.
 
 Halaman AI owner
 
@@ -344,6 +449,19 @@ Dari **Dashboard**, pilih **Kelola Karyawan** atau **Kelola Pelanggan**.
 
 Pembuatan akun karyawan berjalan lewat fungsi di server (bukan di aplikasi), sehingga kunci rahasia tidak pernah ada di perangkat pengguna.
 
+**Mengelola pelanggan**
+
+1. Dari **Dashboard**, ketuk **Kelola Pelanggan**.
+2. Ketuk salah satu akun pelanggan.
+3. Pilih aksi: **Edit Data**, **Reset Password**, atau **Nonaktifkan Akun** / **Aktifkan Akun**. [belum teruji di APK]
+
+Bila gagal:
+
+- Muncul pesan "Fungsi ... belum tersedia di server. Hubungi pengembang." atau "Fungsi server tidak dapat dijalankan. Hubungi pengembang.": fungsi server belum aktif. Hubungi tim pengembang.
+- Akun tidak bisa masuk setelah dinonaktifkan: itu memang perilakunya. Ketuk akunnya, lalu pilih **Aktifkan Akun**.
+
+Masalah lain: bagian 6.
+
 Kelola Karyawan
 
 <img src="screenshot/18-kelola-karyawan.png" alt="Kelola Karyawan" width="300">
@@ -358,16 +476,16 @@ Aksi pada satu akun
 
 | Pesan atau masalah | Penyebab | Yang dilakukan |
 |---|---|---|
-| "Email belum diverifikasi" | Tautan verifikasi di email belum dibuka | Buka email, klik tautan verifikasi dari VapeStore, lalu masuk lagi. Periksa juga folder spam. |
-| "Email atau kata sandi salah" | Email atau kata sandi tidak cocok | Periksa ejaan. Jika lupa kata sandi, hubungi owner untuk reset. |
+| "Email belum diverifikasi. Cek kotak masuk email kamu." | Tautan verifikasi di email belum dibuka | Buka email, klik tautan verifikasi dari VapeStore, lalu masuk lagi. Periksa juga folder spam. |
+| "Email atau kata sandi salah." | Email atau kata sandi tidak cocok, atau email belum terdaftar (pesannya sengaja dibuat umum) | Periksa ejaan. Jika lupa kata sandi, hubungi owner untuk reset. |
 | "Akun nonaktif. Hubungi owner." | Owner menonaktifkan akun Anda | Hubungi owner. |
-| Pendaftaran ditolak karena umur | Umur di bawah 18 tahun | Aplikasi ini hanya untuk pengguna 18 tahun ke atas. |
+| Pendaftaran ditolak: "Kamu harus berusia minimal 18 tahun untuk mendaftar. (Usia kamu: N tahun)" | Umur di bawah 18 tahun | Aplikasi ini hanya untuk pengguna 18 tahun ke atas. |
 | Tombol **Buat Pesanan** tidak bisa ditekan | Keranjang kosong, atau pernyataan usia belum dicentang | Tambahkan produk, lalu centang pernyataan usia. |
 | Bagian rekomendasi tidak muncul | Belum masuk, kategori bukan **Semua**, atau kolom cari terisi | Masuk sebagai pelanggan, pilih **Semua**, kosongkan kolom cari. |
 | Ikon tampil kosong di versi web | Berkas ikon belum termuat | Muat ulang halaman dengan **Ctrl + Shift + R**. Jika masih kosong, laporkan ke tim. |
 | Lupa kata sandi | Aplikasi belum punya pemulihan mandiri | Hubungi owner (bagian 5.3, **Reset Password**). |
 | Tombol **Konfirmasi Pembayaran via WhatsApp** tidak membuka WhatsApp | WhatsApp belum terpasang di perangkat | Pasang WhatsApp, lalu ketuk tombolnya lagi. [belum teruji, coba dulu di HP] |
-| Produk tidak muncul di Beranda | Produk dinonaktifkan oleh staf, atau kategori yang dipilih bukan **Semua** | Pilih kategori **Semua**. Staf dapat memeriksa produknya di **Kelola Produk**. [belum teruji] |
+| Produk tidak muncul di Beranda, atau muncul pesan "Produk ini mungkin sudah dihapus atau tidak aktif." | Produk dinonaktifkan oleh staf, atau kategori yang dipilih bukan **Semua** | Pilih kategori **Semua**. Staf dapat memeriksa produknya di **Kelola Produk**. [belum teruji] |
 
 ---
 
