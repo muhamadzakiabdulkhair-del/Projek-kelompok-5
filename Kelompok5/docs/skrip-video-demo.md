@@ -2,26 +2,26 @@
 
 **Kelompok 5 · Pemrograman Mobile I · Kelas B**
 
-Versi aplikasi: 1.0.0 (build 3)
-Tanggal build APK: 5 Desember 2026
-Commit: f4df4e3 (cabang `main`, 4 Desember 2026)
+Versi aplikasi: 1.0.0 (versionCode 4)
+Tanggal build APK: 6 Desember 2026
+Commit: f4df4e3 (4 Desember 2026), ditambah perubahan `penanda-usia.tsx` yang saat build belum di-commit (di-commit di ce6e783)
 Durasi: 10 menit (versi ringkas 5 menit ada di bagian D)
-Perangkat rekam: [isi]
+Perangkat rekam: BlueStacks 5 (Android 11) di laptop
 Perekam layar: [isi, mis. perekam bawaan HP / OBS]
 Nama file video: video-demo-vapestore-v1.0.0.mp4
 
-Skrip ini disusun dari `main` commit f4df4e3 (4 Desember 2026), APK 1.0.0 build 3 (dibuild 5 Desember 2026). Batas usia di aplikasi **18 tahun**. **Urutan adegan sama dengan urutan user guide** (lihat "Bagian guide" di tiap adegan), supaya penonton bisa mengikuti panduan sambil menonton. Narasi tetap jujur tentang bagian yang masih data contoh, supaya tidak ada klaim yang tidak bisa dibuktikan saat ditanya dosen.
+Skrip ini disusun dari commit f4df4e3 (4 Desember 2026) ditambah perubahan `penanda-usia.tsx` (di-commit di ce6e783), APK 1.0.0 versionCode 4 (build EAS 99595e38, dibuild 6 Desember 2026). Batas usia di aplikasi **18 tahun**. **Urutan adegan sama dengan urutan user guide** (lihat "Bagian guide" di tiap adegan), supaya penonton bisa mengikuti panduan sambil menonton. Narasi tetap jujur tentang bagian yang masih data contoh, supaya tidak ada klaim yang tidak bisa dibuktikan saat ditanya dosen.
 
 ## A. Cek sebelum merekam (jangan dilewati)
 
 | # | Cek | Kenapa penting |
 |---|---|---|
-| 1 | **Batas umur.** Daftar dengan tanggal lahir yang membuat umur 17 tahun. Harus **ditolak**. Umur 18 tahun harus diterima. | `login.tsx` di `main` (f4df4e3) menolak umur di bawah 18, sesuai narasi. Di keranjang ada kotak pernyataan usia, pastikan tulisannya juga menyebut 18 (bukan 21). |
+| 1 | **Batas umur.** Daftar dengan tanggal lahir yang membuat umur 17 tahun. Harus **ditolak**. Umur 18 tahun harus diterima. | `login.tsx` (commit f4df4e3) menolak umur di bawah 18, sesuai narasi. Di keranjang ada kotak pernyataan usia, pastikan tulisannya juga menyebut 18 (bukan 21). |
 | 2 | **Data AI.** Buka tab AI sebagai owner dan baca label sumber data. Ucapkan "data primer" di adegan 10 **hanya jika label menampilkan Data real**, dan jumlah interaksinya sama dengan isi tabel `interactions`. | Jika model belum dilatih ulang dari data primer (masih `data.csv` dari pembangkit data sintetis), jangan ucapkan "data primer". Pakai kalimat alternatif di adegan 10. |
 | 3 | **Rekomendasi terisi.** Login sebagai pelanggan yang punya riwayat, buka Beranda. Harus muncul "Rekomendasi untuk Kamu". Login juga sebagai pelanggan baru. Harus muncul "Produk Terpopuler". | Dua tampilan ini adalah inti demo AI. |
 | 4 | **Ikon tampil.** Pastikan ikon di APK tidak kosong. | Ikon kosong membuat video terlihat rusak. |
 | 5 | **Login Google.** Coba satu kali sampai berhasil masuk sebelum merekam. | Adegan 1 menunjukkan login Google sampai masuk, bukan hanya tombolnya. |
-| 6 | **APK benar.** Di EAS, build 5 Des harus menunjukkan commit f4df4e3 dan versi 1.0.0 (3). Unduh dan simpan file APK sekarang karena tautannya hanya hidup 13 hari. | Bukti bahwa video direkam dari build yang sama dengan guide. |
+| 6 | **APK benar.** Di EAS, build 6 Des (ID 99595e38) harus menunjukkan commit f4df4e3 dan versi 1.0.0 (versionCode 4). Unduh dan simpan file APK sekarang karena tautannya hanya hidup 13 hari. | Bukti bahwa video direkam dari build yang sama dengan guide. |
 
 **Persiapan akun** (buat sebelum merekam, semua sudah terverifikasi email; tulis nama peran saja, jangan password):
 
@@ -33,7 +33,7 @@ Skrip ini disusun dari `main` commit f4df4e3 (4 Desember 2026), APK 1.0.0 build 
 | Pelanggan B | Baru, tanpa riwayat (untuk demo Produk Terpopuler) |
 | Akun Google | Demo login Google |
 
-**Persiapan teknis:** rekam dari **APK 1.0.0 build 3 yang terpasang di perangkat**, bukan dari browser atau Expo Go, supaya perilaku rilis yang terlihat. Resolusi 1080p, tutup notifikasi lain, sembunyikan berkas `.env` dan kunci apa pun dari layar, siapkan 4 slide (judul, arsitektur, alur AI, penutup).
+**Persiapan teknis:** rekam dari **APK 1.0.0 (versionCode 4) yang terpasang di perangkat**, bukan dari browser atau Expo Go, supaya perilaku rilis yang terlihat. Resolusi 1080p, tutup notifikasi lain, sembunyikan berkas `.env` dan kunci apa pun dari layar, siapkan 4 slide (judul, arsitektur, alur AI, penutup).
 
 ## B. Pembagian pembicara (usulan, silakan ditukar)
 
@@ -118,7 +118,7 @@ Skrip ini disusun dari `main` commit f4df4e3 (4 Desember 2026), APK 1.0.0 build 
 
 **Bagian guide:** 3.4
 
-**Layar:** tab **Pesanan** → pesanan baru berstatus **Menunggu Bayar** → tunjukkan penyaring dan tombol **Konfirmasi Pembayaran via WhatsApp** (tidak perlu ditekan).
+**Layar:** tab **Pesanan** → pesanan baru berstatus **Menunggu Bayar** → tunjukkan penyaring dan tombol **Konfirmasi Pembayaran via WhatsApp** (tidak perlu ditekan). Pada pesanan Transfer Bank atau QRIS, info cara bayar ikut tampil. Sebutkan bahwa rekening yang tampil adalah data contoh, atau pakai pesanan Tunai (COD) supaya info itu tidak tampil.
 
 **Narasi:**
 "Di tab Pesanan, pesanan tadi berstatus Menunggu Bayar. Pelanggan bisa menyaring daftar menurut status dan mengonfirmasi pembayaran lewat WhatsApp ke toko."
@@ -139,7 +139,7 @@ Skrip ini disusun dari `main` commit f4df4e3 (4 Desember 2026), APK 1.0.0 build 
 **Layar:** login karyawan atau owner → tab **Produk** → **Tambah** (nama, deskripsi, kategori, harga jual dan beli, stok, foto) → ubah satu produk → nonaktifkan satu produk, lalu tunjukkan produk itu hilang dari beranda pelanggan.
 
 **Narasi:**
-"Di Kelola Produk, staf bisa menambah, mengubah, dan menghapus produk, dengan validasi nama, harga, dan stok. Produk yang dihapus sebenarnya dinonaktifkan: datanya tetap di database, tetapi langsung hilang dari katalog pelanggan."
+"Di Kelola Produk, staf bisa menambah, mengubah, dan menonaktifkan produk, dengan validasi nama, harga, dan stok. Produk yang dinonaktifkan tidak dihapus: datanya tetap di database, tetapi langsung hilang dari katalog pelanggan."
 
 ### Adegan 9: Dashboard dan laporan owner (7:00 – 7:30) · Zaki
 
@@ -156,10 +156,11 @@ Skrip ini disusun dari `main` commit f4df4e3 (4 Desember 2026), APK 1.0.0 build 
 
 **Layar:** login owner → tab **AI**: tunjukkan badge status model, jumlah interaksi, daftar produk populer, dan keterangan sumber data.
 
-**Narasi (pilih satu sesuai label di layar):**
+**Narasi (pilih satu sesuai label di layar dan asal data yang sebenarnya):**
 
-- **Jika label Data real:** "Owner memantau fitur ini di tab AI: status model, jumlah interaksi, dan produk populer. Data yang dipakai adalah data primer, yaitu interaksi nyata pengguna yang kami kumpulkan dari pemakaian aplikasi, dan jumlahnya bisa dilihat langsung di halaman ini."
+- **Jika label Data real dan datanya terbukti dari pengguna nyata:** "Owner memantau fitur ini di tab AI: status model, jumlah interaksi, dan produk populer. Data yang dipakai adalah data primer, yaitu interaksi nyata pengguna yang kami kumpulkan dari pemakaian aplikasi, dan jumlahnya bisa dilihat langsung di halaman ini."
 - **Jika label Data sintetis:** "Owner memantau fitur ini di tab AI: status model, jumlah interaksi, dan produk populer. Saat ini model masih dilatih dengan data buatan, dan perlu dilatih ulang dengan data nyata dari pemakaian aplikasi."
+- **Jika data berasal dari akun uji anggota kelompok (kondisi sesuai catatan bahan):** "Owner memantau fitur ini di tab AI: status model, jumlah interaksi, dan produk populer. Saat ini model dilatih dari interaksi akun uji milik kelompok kami, bukan dari pengguna nyata, jadi hasilnya kami sebut sebagai uji fitur, bukan klaim akurasi."
 
 **Lalu pilih satu kalimat evaluasi, sesuai kondisi aplikasi:**
 
@@ -184,7 +185,7 @@ Skrip ini disusun dari `main` commit f4df4e3 (4 Desember 2026), APK 1.0.0 build 
 **Layar:** slide penutup, ringkasan tiga kolom (Sudah berjalan, Masih data contoh, Rencana).
 
 **Narasi:**
-"Dari sisi keamanan, setiap tabel punya aturan akses di database, kunci di aplikasi hanya kunci publik, dan aksi sensitif dijalankan di server. APK versi 1.0.0 sudah kami build lewat EAS pada 5 Desember. Yang sudah berjalan: login dan daftar dengan validasi umur, katalog, keranjang, checkout, pesanan dengan notifikasi langsung, kelola produk dan akun, serta alur rekomendasi. Yang masih data contoh: dashboard dan laporan penjualan, dan pembayaran yang belum terhubung ke penyedia sungguhan. Rencana kami: menambah data dan katalog, evaluasi sesuai ketentuan dosen, dan pembaruan rekomendasi otomatis. Terima kasih."
+"Dari sisi keamanan, setiap tabel punya aturan akses di database, kunci di aplikasi hanya kunci publik, dan aksi sensitif dijalankan di server. APK versi 1.0.0 sudah kami build lewat EAS pada 6 Desember. Yang sudah berjalan: login dan daftar dengan validasi umur, katalog, keranjang, checkout, pesanan dengan notifikasi langsung, kelola produk dan akun, serta alur rekomendasi. Yang masih data contoh: dashboard dan laporan penjualan, dan pembayaran yang belum terhubung ke penyedia sungguhan. Rencana kami: menambah data dan katalog, evaluasi sesuai ketentuan dosen, dan pembaruan rekomendasi otomatis. Terima kasih."
 
 ---
 
