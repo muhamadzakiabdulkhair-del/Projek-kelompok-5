@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { colors, font, radius, spacing } from "@/constants/palette";
 
 // Penanda usia: strip kecil di bagian atas beranda
@@ -16,17 +16,30 @@ export function PenandaUsia() {
   );
 }
 
+type DisclaimerUsiaProps = {
+  disetujui: boolean;
+  onUbah: (nilai: boolean) => void;
+};
+
 // Disclaimer di keranjang, tepat sebelum tombol Buat Pesanan
-export function DisclaimerUsia() {
+export function DisclaimerUsia({ disetujui, onUbah }: DisclaimerUsiaProps) {
   return (
-    <View style={styles.kotak}>
-      <Ionicons name="information-circle" size={16} color={colors.warning} />
+    <Pressable
+      onPress={() => onUbah(!disetujui)}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: disetujui }}
+      style={styles.kotak}
+    >
+      <Ionicons
+        name={disetujui ? "checkbox" : "square-outline"}
+        size={22}
+        color={colors.warning}
+      />
       <Text style={styles.kotakText}>
-        Dengan membuat pesanan, kamu menyatakan berusia minimal 18 tahun.
-        Aplikasi ini adalah simulasi untuk tugas kuliah: tidak ada penjualan
-        atau pembayaran sungguhan.
+        Saya menyatakan berusia minimal 18 tahun. Aplikasi ini adalah simulasi
+        untuk tugas kuliah: tidak ada penjualan atau pembayaran sungguhan.
       </Text>
-    </View>
+    </Pressable>
   );
 }
 
