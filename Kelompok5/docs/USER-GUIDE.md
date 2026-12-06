@@ -1,7 +1,7 @@
 # User Guide: VapeStore
 
-Versi: 1.0.0 (build 3), commit f4df4e3 di cabang `main`
-Tanggal build APK: 5 Desember 2026 (EAS, profil preview, Expo SDK 58)
+Versi: 1.0.0 (versionCode 4), build EAS 99595e38, commit f4df4e3 (+ perubahan `penanda-usia.tsx`, di-commit di ce6e783)
+Tanggal build APK: 6 Desember 2026 (EAS, profil preview, Expo SDK 58)
 Tanggal dokumen: [isi sebelum dikumpulkan]
 Kelompok: 5, Kelas B
 Mata Kuliah: Pemrograman Mobile I
@@ -16,7 +16,7 @@ Anggota:
 4. Faqih Huddin SM (2488010061)
 5. Naula Alfiyatul Fauziyyah (2488010063)
 
-> Panduan ini ditulis dari APK versi di atas. Bila versi aplikasi berubah, periksa kembali langkah dan screenshot. Semua screenshot diambil dari APK 1.0.0 build 3 di perangkat, bukan dari mockup.
+> Panduan ini ditulis dari APK versi di atas. Bila versi aplikasi berubah, periksa kembali langkah dan screenshot. Semua screenshot diambil dari APK 1.0.0 di BlueStacks 5, bukan dari mockup. Screenshot Keranjang (10), halaman AI (17.2), Kelola Karyawan (18), dan Aksi akun (19) diambil dari APK versionCode 4.
 
 ## Daftar Isi
 
@@ -44,12 +44,13 @@ VapeStore adalah aplikasi e-commerce mobile untuk produk vape. Aplikasi dibuat d
 
 ## 1.1 Cara mengakses dan memasang
 
-- File APK: [isi nama file dari EAS] (build 5 Desember 2026, versi 1.0.0)
-- Perangkat yang diuji: [isi, mis. HP Android versi ...]
+- File APK: build EAS 99595e38 (versionCode 4, 6 Desember 2026, versi 1.0.0)
+- Perangkat yang diuji: BlueStacks 5 (Android 11)
 - Cara memasang:
   1. Unduh APK dari tautan yang dibagikan tim.
   2. Buka berkasnya. Bila diminta, izinkan pemasangan dari sumber tidak dikenal.
   3. Tekan **Pasang**, lalu buka aplikasi.
+  4. Di BlueStacks, seret berkas APK ke jendela emulator, lalu buka aplikasinya.
 - Izin saat pertama dibuka: [isi, mis. akses galeri saat memilih foto]
 - Saat pertama dibuka: halaman login tampil dengan tab **Masuk** dan **Daftar**.
 - Versi web: alamat situs dibagikan oleh tim pengembang.
@@ -182,8 +183,6 @@ Di Beranda, di bawah banner, aplikasi dapat menampilkan satu dari dua bagian:
 
 Bagian ini **hanya muncul bagi pelanggan yang sudah masuk**, saat kategori **Semua** dipilih dan kolom cari kosong. Pengunjung yang belum masuk tidak melihatnya.
 
-![](screenshot/.png)
-
 Bagian rekomendasi di beranda
 
 <img src="screenshot/09-rekomendasi.png" alt="Bagian rekomendasi di beranda" width="300">
@@ -224,11 +223,10 @@ Tab **Pesanan** menampilkan semua pesanan Anda beserta tanggal, metode pembayara
 
 Pada pesanan berstatus **Menunggu Bayar**, tersedia tombol **Konfirmasi Pembayaran via WhatsApp** yang membuka WhatsApp ke toko. Setiap perubahan status akan sampai sebagai notifikasi.
 
-![](screenshot/.png)
-
 Daftar pesanan pelanggan
 
 <img src="screenshot/11-pesanan-pelanggan.png" alt="Daftar pesanan pelanggan" width="300">
+
 ---
 
 # 4. Panduan Karyawan
@@ -401,6 +399,6 @@ Aksi pada satu akun
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
-| 1.0.0 (build 3) | 5 Des 2026 | Login dan daftar dengan validasi umur 18+, login Google, katalog, rekomendasi AI, keranjang, pesanan dengan konfirmasi WhatsApp, stok berkurang otomatis saat checkout, notifikasi langsung, kelola produk dan akun. |
+| 1.0.0 (versionCode 4) | 6 Des 2026 | Login dan daftar dengan validasi umur 18+, login Google, katalog, rekomendasi AI, keranjang, pesanan dengan konfirmasi WhatsApp, stok berkurang otomatis saat checkout, notifikasi langsung, kelola produk dan akun. |
 
 > Setiap build baru wajib memeriksa ulang langkah, screenshot, dan changelog.
