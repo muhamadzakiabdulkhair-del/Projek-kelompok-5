@@ -102,6 +102,10 @@ Bila gagal:
 - Kolom kosong, format email salah, kata sandi kurang dari 8 karakter, atau konfirmasi tidak cocok: perbaiki kolom yang menampilkan pesan kesalahan, lalu tekan **Daftar** lagi.
 - Tidak bisa masuk setelah mendaftar: email belum diverifikasi. Buka email, klik tautan verifikasi, lalu masuk (bagian 2.2).
 
+Pendaftaran dengan kolom kosong [isi: screenshot]
+
+<img src="screenshot/gagal-01-daftar-kolom-kosong.png" alt="Pendaftaran dengan kolom kosong" width="300">
+
 Masalah lain: bagian 6.
 
 Halaman login, tab Masuk
@@ -135,6 +139,18 @@ Bila gagal:
 - Lupa kata sandi: hubungi owner untuk reset (bagian 5.3, **Reset Password**).
 - Masuk dengan Google gagal dengan pesan yang berakhir "Hubungi pengembang": catat pesannya dan laporkan ke tim pengembang. [belum teruji]
 
+Pesan "Email atau kata sandi salah." [isi: screenshot]
+
+<img src="screenshot/gagal-02-login-salah.png" alt="Pesan email atau kata sandi salah" width="300">
+
+Pesan "Email belum diverifikasi. Cek kotak masuk email kamu." [isi: screenshot]
+
+<img src="screenshot/gagal-03-email-belum-diverifikasi.png" alt="Pesan email belum diverifikasi" width="300">
+
+Pesan "Akun nonaktif. Hubungi owner." [isi: screenshot]
+
+<img src="screenshot/gagal-04-akun-nonaktif.png" alt="Pesan akun nonaktif" width="300">
+
 Masalah lain: bagian 6.
 
 ## 2.3 Mengelola profil
@@ -156,6 +172,10 @@ Bila gagal:
 
 - Foto profil tidak tersimpan dengan pesan "Penyimpanan foto belum siap. Hubungi pengembang aplikasi.": penyimpanan foto di server belum siap. Hubungi tim pengembang.
 - Lupa kata sandi lama saat memakai **Ubah Kata Sandi**: hubungi owner untuk mereset kata sandi akun.
+
+Layar Ubah Kata Sandi dengan keterangan lupa kata sandi lama [isi: screenshot]
+
+<img src="screenshot/gagal-05-ubah-sandi-lupa.png" alt="Layar Ubah Kata Sandi" width="300">
 
 Masalah lain: bagian 6.
 
@@ -209,6 +229,10 @@ Bila gagal:
 - Produk tidak muncul: pilih kategori **Semua** dan kosongkan kolom cari. Produk yang dinonaktifkan staf tidak tampil di katalog.
 - Muncul pesan "Produk ini mungkin sudah dihapus atau tidak aktif.": produk itu sudah dinonaktifkan. Kembali ke Beranda dan pilih produk lain.
 
+Pesan "Produk ini mungkin sudah dihapus atau tidak aktif." [isi: screenshot]
+
+<img src="screenshot/gagal-06-produk-tidak-aktif.png" alt="Pesan produk tidak aktif" width="300">
+
 Masalah lain: bagian 6.
 
 Beranda pelanggan
@@ -243,6 +267,10 @@ Bila gagal:
 - Bagian rekomendasi tidak tampil: pastikan sudah masuk sebagai pelanggan, kategori **Semua** dipilih, dan kolom cari kosong.
 - Yang tampil **Produk Terpopuler**, bukan **Rekomendasi untuk Kamu**: Anda belum punya riwayat. Rekomendasi pribadi baru muncul setelah ada riwayat dan tim menjalankan skripnya (bagian 8).
 
+Bagian Produk Terpopuler pada pelanggan yang belum punya riwayat [isi: screenshot]
+
+<img src="screenshot/gagal-07-produk-terpopuler.png" alt="Bagian Produk Terpopuler" width="300">
+
 Masalah lain: bagian 6.
 
 Bagian rekomendasi di beranda
@@ -271,6 +299,10 @@ Bila gagal:
 
 - Tombol **Buat Pesanan** tidak aktif: tambahkan produk ke keranjang dan centang pernyataan usia.
 - Muncul pesan "Terjadi kesalahan." atau pesan lain dari server saat membuat pesanan: periksa koneksi internet, lalu tekan **Buat Pesanan** lagi. Cek dulu di tab **Pesanan** apakah pesanan sudah terbentuk supaya tidak ada pesanan ganda. [belum teruji]
+
+Tombol Buat Pesanan tidak aktif sebelum pernyataan usia dicentang [isi: screenshot]
+
+<img src="screenshot/gagal-08-buat-pesanan-nonaktif.png" alt="Tombol Buat Pesanan tidak aktif" width="300"> 
 
 Masalah lain: bagian 6.
 
@@ -362,6 +394,10 @@ Bila gagal:
 
 - Form tidak mau disimpan: periksa nama, harga, dan stok. Isian yang tidak wajar ditolak.
 - Produk tidak tampil di katalog pelanggan: periksa statusnya di **Kelola Produk**. Produk berstatus **Nonaktif** tidak tampil. Ketuk **Aktifkan** untuk menampilkannya lagi. [belum teruji]
+
+Produk berstatus Nonaktif di Kelola Produk [isi: screenshot]
+
+<img src="screenshot/gagal-09-produk-nonaktif.png" alt="Produk berstatus Nonaktif" width="300"> 
 
 Masalah lain: bagian 6.
 
@@ -459,6 +495,10 @@ Bila gagal:
 
 - Muncul pesan "Fungsi ... belum tersedia di server. Hubungi pengembang." atau "Fungsi server tidak dapat dijalankan. Hubungi pengembang.": fungsi server belum aktif. Hubungi tim pengembang.
 - Akun tidak bisa masuk setelah dinonaktifkan: itu memang perilakunya. Ketuk akunnya, lalu pilih **Aktifkan Akun**.
+
+Keterangan pada akun yang sedang nonaktif [isi: screenshot]
+
+<img src="screenshot/gagal-10-akun-nonaktif-sheet.png" alt="Keterangan akun nonaktif" width="300">
 
 Masalah lain: bagian 6.
 
