@@ -25,8 +25,9 @@ BAHAN 3 - metrics.json
 - data_source: k5_recommender\data.csv (70 interaksi, terverifikasi
   22 user + 5 item, cocok dengan metrics.json)
 - Asal data: akun uji
-- Boleh dipakai di laporan: hanya sebagai hasil uji pada data simulasi
-  (akun uji), TIDAK diklaim sebagai performa pada data real
+- Boleh dipakai di laporan: TIDAK sebagai hasil kinerja model (data dari
+  akun uji). Boleh disebut hanya sebagai keterbatasan: evaluasi belum
+  memakai data pengguna nyata, dan recall@5 = 1.0 karena item hanya 5.
 - Catatan: recall@5 = 1.0 karena item hanya 5 (top-5 = semua item),
   bukan klaim kualitas model. Tidak ada baseline.
 
@@ -55,19 +56,21 @@ BAHAN 4 - Data (Supabase)
 
 BAHAN 5 - Screenshot mentah
 - Lokasi: C:\Naula\Projek-kelompok-5\Kelompok5\docs\screenshot\
-  (21 gambar)
+  (21 gambar utama + 9 gambar kegagalan gagal-01 s.d. gagal-07,
+  termasuk gagal-06.1 s.d. gagal-06.3)
 - 01-09, 11-17.1 (17 gambar), diambil 6 Des 11:51-12:58 dari APK
   [isi: versionCode 3 (f1b8ca62) / lain] di BlueStacks 5 (Android 11).
   Sebelum build versionCode 4; satu-satunya selisih kode ke versionCode 4
   adalah disclaimer Keranjang (checkbox), yang tidak muncul di gambar ini.
 - 10, 17.2, 18, 19 (4 gambar), diambil 6 Des 13:49-13:56 dari APK
   versionCode 4 (99595e38) di BlueStacks 5.
+- gagal-01 s.d. gagal-07 (9 gambar): APK versionCode 4 di BlueStacks 5.
 - Gambar bermuatan data pribadi: [isi nomor gambar / tidak ada]
 - Gambar yang menampilkan menu uji: [isi nomor gambar / tidak ada]
 - Tindak lanjut: konfirmasi APK yang terpasang untuk 01-09 dan 11-17.1;
-  sensor data pribadi sebelum git push; putuskan penanganan menu uji;
-  catat versi APK di keterangan tiap gambar; perbarui bagian Keranjang
-  di USER-GUIDE.md sesuai checkbox.
+  sensor data pribadi sebelum git push; putuskan penanganan menu uji.
+  (Selesai: versi APK di header user guide, bagian Keranjang di
+  USER-GUIDE.md sudah sesuai checkbox.)
 
 BAHAN 6 - Daftar akun demo
 - Peran tersedia: pelanggan, karyawan, owner
@@ -75,10 +78,9 @@ BAHAN 6 - Daftar akun demo
   semua layar di user guide bisa diikuti: owner (Dashboard, Produk,
   Laporan, AI, Kelola Karyawan/Pelanggan), karyawan (Produk, Pesanan,
   Profil), pelanggan (Beranda, Keranjang, Pesanan, Rekomendasi)
-- Cara masuk: login dengan akun Google khusus demo (bukan akun pribadi
-  anggota), karena itu cara masuk yang dipakai aplikasi
+- Cara masuk: [isi: Google khusus demo / email + password]
 - Kredensial diserahkan lewat: pesan pribadi ke dosen, tidak ditulis di
-  repo, user guide, laporan, atau skrip video
+  repo, README, user guide, laporan, atau skrip video
 - Sudah diuji di APK versionCode 4 (BlueStacks): ya, per peran
 - Catatan: password dan alamat email lengkap TIDAK ditulis di dokumen
   mana pun
@@ -91,12 +93,25 @@ BAHAN 7 - Izin nama/merek
 - Merek produk di katalog: merek pihak ketiga; aplikasi dinyatakan
   simulasi tugas kuliah, tanpa penjualan atau pembayaran sungguhan
 
-☑ HEAD repo dicatat dan cocok. HEAD ce6e783 sudah dicatat. HEAD ini memang berbeda dari yang dipakai modul (1f84af6a), jadi nama layar diperiksa ulang. USER-GUIDE.md kelompokmu sudah ditulis dari layar di APK sendiri, tapi cocokkan lagi saat Langkah 2.
+BAHAN 8 - README
+- Lokasi: README.md di root repo (Projek-kelompok-5)
+- README lama (versi UTS) berisi password akun demo (owner dan karyawan).
+  Sudah dihapus dari README baru. Password yang sempat ada di repo
+  dianggap bocor: [isi: sudah diganti di Supabase / akun tidak ada]
+- README baru memuat: deskripsi, tautan USER-GUIDE.md, cara menjalankan,
+  cara build, fitur, akun demo (tanpa password), anggota.
+- Masih [isi]: tautan video, variabel .env, tautan modul P12, bagian Naula.
 
-☑ APK yang terinstal adalah build terbaru. Build versionCode 4 (6 Des, selesai 13:30) sudah dicatat tanggalnya. Syaratnya, APK itu benar-benar terpasang di BlueStacks, dan itu sudah kamu tulis di Bahan 6 ("diuji per peran di versionCode 4"). Gambar 01-09 dan 11-17.1 masih menunggu pengecekan versi APK-nya di Bahan 5.
-
-☑ metrics.json sudah dibaca. Isinya metrik rekomendasi (precision@5 = 0.40, recall@5 = 1.0, n_test_users = 20), bukan MAE/RMSE seperti contoh modul. Itu tidak masalah karena kerangkanya boleh disesuaikan dengan proyek. Dua hal yang perlu tetap tertulis: tidak ada baseline, dan datanya berasal dari akun uji (bukan data real).
-
-☑ Jumlah hari data transaksi diketahui. Hasilnya 9 hari (8 Nov sampai 6 Des), dari query langsung ke Supabase, bukan tebakan. Statusnya campuran, bukan data real, dan sudah tertulis begitu di Bahan 4.
-
-☑ Tidak ada password di catatan mana pun. Catatan Bahan 1 sampai 7 tidak berisi password, alamat email, maupun nomor WhatsApp. 
+CENTANG LANGKAH 0
+- [x] HEAD repo dicatat dan cocok (ce6e783; beda dari modul, nama layar
+  diperiksa ulang di Langkah 2).
+- [x] APK yang terinstal adalah build terbaru (versionCode 4, 6 Des,
+  selesai 13:30). Gambar 01-09 dan 11-17.1 masih menunggu pengecekan
+  versi APK di Bahan 5.
+- [x] metrics.json sudah dibaca (precision@5 = 0.40, recall@5 = 1.0,
+  n_test_users = 20). Datanya dari akun uji, tidak ada baseline.
+- [x] Jumlah hari data transaksi diketahui: 9 hari (8 Nov s.d. 6 Des),
+  dari query langsung ke Supabase. Status campuran, bukan data real.
+- [ ] Tidak ada password di dokumen mana pun: catatan bahan bersih,
+  README lama TIDAK bersih (berisi password demo). Centang setelah
+  README baru dipakai dan password lama ditangani.
