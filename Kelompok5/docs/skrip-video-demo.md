@@ -7,7 +7,7 @@ Tanggal build APK: 6 Desember 2026
 Commit: f4df4e3 (4 Desember 2026), ditambah perubahan `penanda-usia.tsx` yang saat build belum di-commit (di-commit di ce6e783)
 Durasi: 10 menit (versi ringkas 5 menit ada di bagian D)
 Perangkat rekam: BlueStacks 5 (Android 11) di laptop
-Perekam layar: [isi, mis. perekam bawaan HP / OBS]
+Perekam layar: https://drive.google.com/file/d/1jAsu-eoxex9uhrkh5ay6XRRepnnexf3V/view?usp=sharing
 Nama file video: video-demo-vapestore-v1.0.0.mp4
 
 Skrip ini disusun dari commit f4df4e3 (4 Desember 2026) ditambah perubahan `penanda-usia.tsx` (di-commit di ce6e783), APK 1.0.0 versionCode 4 (build EAS 99595e38, dibuild 6 Desember 2026). Batas usia di aplikasi **18 tahun**. **Urutan adegan sama dengan urutan user guide** (lihat "Bagian guide" di tiap adegan), supaya penonton bisa mengikuti panduan sambil menonton. Narasi tetap jujur tentang bagian yang masih data contoh, supaya tidak ada klaim yang tidak bisa dibuktikan saat ditanya dosen.
