@@ -2,7 +2,7 @@
 
 Versi: 1.0.0 (versionCode 4), build EAS 99595e38, commit f4df4e3 (+ perubahan `penanda-usia.tsx`, di-commit di ce6e783)
 Tanggal build APK: 6 Desember 2026 (EAS, profil preview, Expo SDK 58)
-Tanggal dokumen: [isi sebelum dikumpulkan]
+Tanggal dokumen: 6 Desember 2026
 Kelompok: 5, Kelas B
 Mata Kuliah: Pemrograman Mobile I
 Dosen: Mohamad Firdaus, M.Kom
@@ -16,7 +16,7 @@ Anggota:
 4. Faqih Huddin SM (2488010061)
 5. Naula Alfiyatul Fauziyyah (2488010063)
 
-> Panduan ini ditulis dari APK versi di atas. Bila versi aplikasi berubah, periksa kembali langkah dan screenshot. Semua screenshot diambil dari APK 1.0.0 di BlueStacks 5, bukan dari mockup. Screenshot Keranjang (10), halaman AI (17.2), Kelola Karyawan (18), dan Aksi akun (19) diambil dari APK versionCode 4.
+> Panduan ini ditulis dari APK versi di atas. Bila versi aplikasi berubah, periksa kembali langkah dan screenshot. Semua screenshot diambil dari APK 1.0.0 di BlueStacks 5, bukan dari mockup. Screenshot Keranjang (10), halaman AI (17.2), Kelola Karyawan (18), dan Aksi akun (19), serta screenshot kegagalan (gagal-01 sampai gagal-07), diambil dari APK versionCode 4.
 
 ## Daftar Isi
 
@@ -51,17 +51,15 @@ VapeStore adalah aplikasi e-commerce mobile untuk produk vape. Aplikasi dibuat d
   2. Buka berkasnya. Bila diminta, izinkan pemasangan dari sumber tidak dikenal.
   3. Tekan **Pasang**, lalu buka aplikasi.
   4. Di BlueStacks, seret berkas APK ke jendela emulator, lalu buka aplikasinya.
-- Izin saat pertama dibuka: [isi, mis. akses galeri saat memilih foto]
+- Izin saat pertama dibuka: Tidak ada.
 - Saat pertama dibuka: halaman login tampil dengan tab **Masuk** dan **Daftar**.
 - Versi web: alamat situs dibagikan oleh tim pengembang.
 
 Bila gagal:
 
-- APK tidak bisa dipasang: izinkan pemasangan dari sumber tidak dikenal, lalu unduh ulang berkasnya dan coba lagi. [belum teruji]
-- Di BlueStacks berkas tidak terpasang: seret ulang APK ke jendela emulator. [belum teruji]
-- Aplikasi terpasang tetapi tidak terbuka: pastikan yang dipasang adalah APK build (profil preview), bukan Expo Go. [belum teruji]
-
-Masalah lain: bagian 6.
+- APK tidak bisa dipasang: izinkan pemasangan dari sumber tidak dikenal, lalu unduh ulang berkasnya dan coba lagi. [belum uji]
+- Di BlueStacks berkas tidak terpasang: seret ulang APK ke jendela emulator. [belum uji]
+- Aplikasi terpasang tetapi tidak terbuka: pastikan yang dipasang adalah APK build (profil preview), bukan Expo Go. [belum uji]
 
 ## 1.2 Tiga peran pengguna
 
@@ -102,12 +100,6 @@ Bila gagal:
 - Kolom kosong, format email salah, kata sandi kurang dari 8 karakter, atau konfirmasi tidak cocok: perbaiki kolom yang menampilkan pesan kesalahan, lalu tekan **Daftar** lagi.
 - Tidak bisa masuk setelah mendaftar: email belum diverifikasi. Buka email, klik tautan verifikasi, lalu masuk (bagian 2.2).
 
-Pendaftaran dengan kolom kosong [isi: screenshot]
-
-<img src="screenshot/gagal-01-daftar-kolom-kosong.png" alt="Pendaftaran dengan kolom kosong" width="300">
-
-Masalah lain: bagian 6.
-
 Halaman login, tab Masuk
 
 <img src="screenshot/01-login.png" alt="Halaman login, tab Masuk" width="300">
@@ -115,6 +107,10 @@ Halaman login, tab Masuk
 Form Pendaftaran
 
 <img src="screenshot/02-daftar.png" alt="Form Pendaftaran" width="300">
+
+Pendaftaran dengan kolom kosong
+
+<img src="screenshot/gagal-01-daftar-kolom-kosong.png" alt="Pendaftaran dengan kolom kosong" width="300">
 
 Pesan penolakan karena umur di bawah 18 tahun
 
@@ -132,26 +128,21 @@ Akun baru lewat Google otomatis menjadi pelanggan.
 
 Bila gagal:
 
+- Kolom email atau kata sandi kosong: isi keduanya, lalu tekan **Masuk** lagi.
 - "Email atau kata sandi salah.": periksa ejaan email dan kata sandi. Pesan yang sama muncul bila email belum terdaftar.
 - "Email belum diverifikasi. Cek kotak masuk email kamu.": buka email, klik tautan verifikasi dari VapeStore, periksa juga folder spam, lalu masuk lagi.
 - "Akun nonaktif. Hubungi owner.": akun Anda dinonaktifkan. Hubungi owner.
 - "Profil akun tidak ditemukan. Hubungi owner.": hubungi owner.
 - Lupa kata sandi: hubungi owner untuk reset (bagian 5.3, **Reset Password**).
-- Masuk dengan Google gagal dengan pesan yang berakhir "Hubungi pengembang": catat pesannya dan laporkan ke tim pengembang. [belum teruji]
+- Masuk dengan Google gagal dengan pesan yang berakhir "Hubungi pengembang": catat pesannya dan laporkan ke tim pengembang. [belum uji]
 
-Pesan "Email atau kata sandi salah." [isi: screenshot]
+Login dengan kolom kosong
 
-<img src="screenshot/gagal-02-login-salah.png" alt="Pesan email atau kata sandi salah" width="300">
+<img src="screenshot/gagal-02-login-kolom-kosong.png" alt="Login dengan kolom kosong" width="300">
 
-Pesan "Email belum diverifikasi. Cek kotak masuk email kamu." [isi: screenshot]
+Pesan "Email atau kata sandi salah."
 
-<img src="screenshot/gagal-03-email-belum-diverifikasi.png" alt="Pesan email belum diverifikasi" width="300">
-
-Pesan "Akun nonaktif. Hubungi owner." [isi: screenshot]
-
-<img src="screenshot/gagal-04-akun-nonaktif.png" alt="Pesan akun nonaktif" width="300">
-
-Masalah lain: bagian 6.
+<img src="screenshot/gagal-03-login-salah.png" alt="Pesan email atau kata sandi salah" width="300">
 
 ## 2.3 Mengelola profil
 
@@ -162,7 +153,7 @@ Buka tab **Profil**. Menu yang tersedia:
 | Menu | Fungsi |
 |---|---|
 | Edit Profil | Mengubah foto, **Nama Lengkap**, dan **Nomor Telepon (opsional)**, lalu tekan **Simpan** (atau **Batal**). Foto dapat dipilih dari galeri dan dapat dihapus. |
-| Ubah Kata Sandi | Mengganti kata sandi akun. Bila lupa kata sandi lama, hubungi owner untuk reset. [belum teruji] |
+| Ubah Kata Sandi | Mengganti kata sandi akun. Bila lupa kata sandi lama, hubungi owner untuk reset. [belum uji] |
 | Notifikasi | Melihat pemberitahuan (lihat bagian 2.4). |
 | Tentang VapeStore | Informasi aplikasi. |
 | Syarat & Ketentuan | Aturan pemakaian aplikasi. |
@@ -172,12 +163,6 @@ Bila gagal:
 
 - Foto profil tidak tersimpan dengan pesan "Penyimpanan foto belum siap. Hubungi pengembang aplikasi.": penyimpanan foto di server belum siap. Hubungi tim pengembang.
 - Lupa kata sandi lama saat memakai **Ubah Kata Sandi**: hubungi owner untuk mereset kata sandi akun.
-
-Layar Ubah Kata Sandi dengan keterangan lupa kata sandi lama [isi: screenshot]
-
-<img src="screenshot/gagal-05-ubah-sandi-lupa.png" alt="Layar Ubah Kata Sandi" width="300">
-
-Masalah lain: bagian 6.
 
 Menu Profil
 
@@ -199,9 +184,7 @@ Buka **Profil**, lalu pilih **Notifikasi**. Notifikasi muncul langsung tanpa per
 Bila gagal:
 
 - Muncul pesan "Gagal menghapus": notifikasi belum terhapus. Periksa koneksi internet, lalu coba lagi.
-- Muncul pesan "Terjadi kesalahan.": periksa koneksi internet, lalu buka ulang halaman Notifikasi. [belum teruji]
-
-Masalah lain: bagian 6.
+- Muncul pesan "Terjadi kesalahan.": periksa koneksi internet, lalu buka ulang halaman Notifikasi. [belum uji]
 
 Halaman Notifikasi
 
@@ -227,13 +210,7 @@ Ketuk satu produk untuk membuka halamannya. Di sana tampil detail, harga, dan st
 Bila gagal:
 
 - Produk tidak muncul: pilih kategori **Semua** dan kosongkan kolom cari. Produk yang dinonaktifkan staf tidak tampil di katalog.
-- Muncul pesan "Produk ini mungkin sudah dihapus atau tidak aktif.": produk itu sudah dinonaktifkan. Kembali ke Beranda dan pilih produk lain.
-
-Pesan "Produk ini mungkin sudah dihapus atau tidak aktif." [isi: screenshot]
-
-<img src="screenshot/gagal-06-produk-tidak-aktif.png" alt="Pesan produk tidak aktif" width="300">
-
-Masalah lain: bagian 6.
+- Muncul pesan "Produk tidak ditemukan." dengan keterangan "Produk ini mungkin sudah dihapus atau tidak aktif.": produk itu sudah dinonaktifkan atau tidak ada. Kembali ke Beranda dan pilih produk lain.
 
 Beranda pelanggan
 
@@ -267,11 +244,9 @@ Bila gagal:
 - Bagian rekomendasi tidak tampil: pastikan sudah masuk sebagai pelanggan, kategori **Semua** dipilih, dan kolom cari kosong.
 - Yang tampil **Produk Terpopuler**, bukan **Rekomendasi untuk Kamu**: Anda belum punya riwayat. Rekomendasi pribadi baru muncul setelah ada riwayat dan tim menjalankan skripnya (bagian 8).
 
-Bagian Produk Terpopuler pada pelanggan yang belum punya riwayat [isi: screenshot]
+Bagian Produk Terpopuler pada pelanggan yang belum punya riwayat
 
-<img src="screenshot/gagal-07-produk-terpopuler.png" alt="Bagian Produk Terpopuler" width="300">
-
-Masalah lain: bagian 6.
+<img src="screenshot/gagal-04-produk-terpopuler.png" alt="Bagian Produk Terpopuler" width="300">
 
 Bagian rekomendasi di beranda
 
@@ -298,13 +273,11 @@ Pilihan metode pembayaran saat ini hanya dicatat pada pesanan. Pembayaran belum 
 Bila gagal:
 
 - Tombol **Buat Pesanan** tidak aktif: tambahkan produk ke keranjang dan centang pernyataan usia.
-- Muncul pesan "Terjadi kesalahan." atau pesan lain dari server saat membuat pesanan: periksa koneksi internet, lalu tekan **Buat Pesanan** lagi. Cek dulu di tab **Pesanan** apakah pesanan sudah terbentuk supaya tidak ada pesanan ganda. [belum teruji]
+- Muncul pesan "Terjadi kesalahan." atau pesan lain dari server saat membuat pesanan: periksa koneksi internet, lalu tekan **Buat Pesanan** lagi. Cek dulu di tab **Pesanan** apakah pesanan sudah terbentuk supaya tidak ada pesanan ganda. [belum uji]
 
-Tombol Buat Pesanan tidak aktif sebelum pernyataan usia dicentang [isi: screenshot]
+Tombol Buat Pesanan tidak aktif sebelum pernyataan usia dicentang
 
-<img src="screenshot/gagal-08-buat-pesanan-nonaktif.png" alt="Tombol Buat Pesanan tidak aktif" width="300"> 
-
-Masalah lain: bagian 6.
+<img src="screenshot/gagal-05-buat-pesanan-nonaktif.png" alt="Tombol Buat Pesanan tidak aktif" width="300">
 
 Keranjang, metode pembayaran, dan pernyataan usia
 
@@ -328,11 +301,9 @@ Pada pesanan berstatus **Menunggu Bayar**, tersedia tombol **Konfirmasi Pembayar
 
 Bila gagal:
 
-- Tombol **Konfirmasi Pembayaran via WhatsApp** tidak membuka WhatsApp: pasang WhatsApp di perangkat, lalu ketuk tombolnya lagi. [belum teruji]
-- Pesanan tidak terlihat: periksa penyaring status yang sedang aktif, lalu pilih **Semua**. [belum teruji]
-- Muncul pesan "Terjadi kesalahan.": periksa koneksi internet, lalu buka ulang tab **Pesanan**. [belum teruji]
-
-Masalah lain: bagian 6.
+- Tombol **Konfirmasi Pembayaran via WhatsApp** tidak membuka WhatsApp: pasang WhatsApp di perangkat, lalu ketuk tombolnya lagi. [belum uji]
+- Pesanan tidak terlihat: periksa penyaring status yang sedang aktif, lalu pilih **Semua**. [belum uji]
+- Muncul pesan "Terjadi kesalahan.": periksa koneksi internet, lalu buka ulang tab **Pesanan**. [belum uji]
 
 Daftar pesanan pelanggan
 
@@ -356,10 +327,8 @@ Urutan status selalu maju satu tahap, dan pelanggan menerima notifikasi setiap k
 
 Bila gagal:
 
-- Status tidak berubah atau muncul pesan "Terjadi kesalahan.": tunggu prosesnya selesai dan jangan ketuk dua kali. Periksa koneksi internet, lalu coba lagi. [belum teruji]
-- Pesanan tidak terlihat: periksa penyaring status yang sedang aktif.
-
-Masalah lain: bagian 6.
+- Status tidak berubah atau muncul pesan "Terjadi kesalahan.": tunggu prosesnya selesai dan jangan ketuk dua kali. Periksa koneksi internet, lalu coba lagi. [belum uji]
+- Pesanan tidak terlihat: periksa penyaring status yang sedang aktif. [belum uji]
 
 Pesanan di sisi karyawan
 
@@ -386,20 +355,20 @@ Buka tab **Produk** (**Kelola Produk**).
 
 **Mengubah produk:** ketuk produk di daftar, ubah isinya, lalu simpan. **Batal** menutup form tanpa menyimpan.
 
-**Menonaktifkan produk:** ketuk **Nonaktifkan** pada produk, lalu konfirmasi dengan **Nonaktifkan** pada dialog "Nonaktifkan [nama produk]? Produk tidak akan tampil di katalog pelanggan." Produk tidak dihapus: datanya tetap ada di database dan statusnya tampil **Nonaktif**. Untuk menampilkannya lagi, ketuk **Aktifkan**. [belum teruji]
+**Menonaktifkan produk:** ketuk **Nonaktifkan** pada produk, lalu konfirmasi dengan **Nonaktifkan** pada dialog "Nonaktifkan [nama produk]? Produk tidak akan tampil di katalog pelanggan." Produk tidak dihapus: datanya tetap ada di database dan statusnya tampil **Nonaktif**. Untuk menampilkannya lagi, ketuk **Aktifkan**. [belum uji]
 
 Daftar produk dapat dicari dan disaring menurut kategori.
 
 Bila gagal:
 
 - Form tidak mau disimpan: periksa nama, harga, dan stok. Isian yang tidak wajar ditolak.
-- Produk tidak tampil di katalog pelanggan: periksa statusnya di **Kelola Produk**. Produk berstatus **Nonaktif** tidak tampil. Ketuk **Aktifkan** untuk menampilkannya lagi. [belum teruji]
+- Produk tidak tampil di katalog pelanggan: periksa statusnya di **Kelola Produk**. Produk berstatus **Nonaktif** tidak tampil. Ketuk **Aktifkan** untuk menampilkannya lagi. [belum uji]
 
-Produk berstatus Nonaktif di Kelola Produk [isi: screenshot]
+Produk berstatus Nonaktif di Kelola Produk
 
-<img src="screenshot/gagal-09-produk-nonaktif.png" alt="Produk berstatus Nonaktif" width="300"> 
-
-Masalah lain: bagian 6.
+<img src="screenshot/gagal-06.1-produk-nonaktif.png" alt="Produk berstatus Nonaktif di Kelola Produk (1 dari 3)" width="300">
+<img src="screenshot/gagal-06.2-produk-nonaktif.png" alt="Produk berstatus Nonaktif di Kelola Produk (2 dari 3)" width="300">
+<img src="screenshot/gagal-06.3-produk-nonaktif.png" alt="Produk berstatus Nonaktif di Kelola Produk (3 dari 3)" width="300">
 
 Daftar Kelola Produk
 
@@ -427,9 +396,7 @@ Owner memiliki lima menu: **Dashboard**, **Produk**, **Laporan**, **AI**, dan **
 
 Bila gagal:
 
-- Statistik, grafik, atau laporan tidak sesuai pesanan yang Anda buat: itu bukan kesalahan, karena Dashboard dan Laporan masih memakai data contoh (bagian 8). Jangan dibaca sebagai hasil penjualan.
-
-Masalah lain: bagian 6.
+- Statistik, grafik, atau laporan tidak sesuai pesanan yang Anda buat: itu bukan kesalahan, karena Dashboard dan Laporan masih memakai data contoh (bagian 8).
 
 Dashboard owner
 
@@ -452,10 +419,7 @@ Halaman Laporan
 
 Bila gagal:
 
-- Badge **Belum Dilatih**: model belum dilatih. Minta tim menjalankan pelatihannya.
 - Keterangan **Data sintetis**: model masih memakai data buatan, jadi hasilnya bukan akurasi sungguhan.
-
-Masalah lain: bagian 6.
 
 Halaman AI owner
 
@@ -489,18 +453,16 @@ Pembuatan akun karyawan berjalan lewat fungsi di server (bukan di aplikasi), seh
 
 1. Dari **Dashboard**, ketuk **Kelola Pelanggan**.
 2. Ketuk salah satu akun pelanggan.
-3. Pilih aksi: **Edit Data**, **Reset Password**, atau **Nonaktifkan Akun** / **Aktifkan Akun**. [belum teruji di APK]
+3. Pilih aksi: **Edit Data**, **Reset Password**, atau **Nonaktifkan Akun** / **Aktifkan Akun**. [belum uji di APK]
 
 Bila gagal:
 
 - Muncul pesan "Fungsi ... belum tersedia di server. Hubungi pengembang." atau "Fungsi server tidak dapat dijalankan. Hubungi pengembang.": fungsi server belum aktif. Hubungi tim pengembang.
 - Akun tidak bisa masuk setelah dinonaktifkan: itu memang perilakunya. Ketuk akunnya, lalu pilih **Aktifkan Akun**.
 
-Keterangan pada akun yang sedang nonaktif [isi: screenshot]
+Keterangan pada akun yang sedang nonaktif
 
-<img src="screenshot/gagal-10-akun-nonaktif-sheet.png" alt="Keterangan akun nonaktif" width="300">
-
-Masalah lain: bagian 6.
+<img src="screenshot/gagal-07-akun-nonaktif-sheet.png" alt="Keterangan akun nonaktif" width="300">
 
 Kelola Karyawan
 
@@ -524,16 +486,16 @@ Aksi pada satu akun
 | Bagian rekomendasi tidak muncul | Belum masuk, kategori bukan **Semua**, atau kolom cari terisi | Masuk sebagai pelanggan, pilih **Semua**, kosongkan kolom cari. |
 | Ikon tampil kosong di versi web | Berkas ikon belum termuat | Muat ulang halaman dengan **Ctrl + Shift + R**. Jika masih kosong, laporkan ke tim. |
 | Lupa kata sandi | Aplikasi belum punya pemulihan mandiri | Hubungi owner (bagian 5.3, **Reset Password**). |
-| Tombol **Konfirmasi Pembayaran via WhatsApp** tidak membuka WhatsApp | WhatsApp belum terpasang di perangkat | Pasang WhatsApp, lalu ketuk tombolnya lagi. [belum teruji, coba dulu di HP] |
-| Produk tidak muncul di Beranda, atau muncul pesan "Produk ini mungkin sudah dihapus atau tidak aktif." | Produk dinonaktifkan oleh staf, atau kategori yang dipilih bukan **Semua** | Pilih kategori **Semua**. Staf dapat memeriksa produknya di **Kelola Produk**. [belum teruji] |
+| Tombol **Konfirmasi Pembayaran via WhatsApp** tidak membuka WhatsApp | WhatsApp belum terpasang di perangkat | Pasang WhatsApp, lalu ketuk tombolnya lagi. [belum uji, coba dulu di HP] |
+| Produk tidak muncul di Beranda, atau muncul pesan "Produk tidak ditemukan." dengan keterangan "Produk ini mungkin sudah dihapus atau tidak aktif." | Produk dinonaktifkan oleh staf, atau kategori yang dipilih bukan **Semua** | Pilih kategori **Semua**. Staf dapat memeriksa produknya di **Kelola Produk**. [belum uji] |
 
 ---
 
 # 7. FAQ
 
-**Apakah aplikasi butuh internet?** Ya. Login, katalog, pesanan, dan notifikasi diambil dari server (Supabase). [isi: hasil uji saat offline]
+**Apakah aplikasi butuh internet?** Ya. Bila internet terputus, aplikasi menampilkan indikator memuat saat pengguna berpindah halaman, dan indikator itu tetap tampil sampai koneksi kembali.
 
-**Siapa saja yang bisa memakai aplikasi?** Tiga peran: pelanggan (berbelanja), karyawan (mengelola pesanan dan produk), dan owner (dashboard, laporan, AI, kelola akun). Peran ditentukan oleh akun, bukan oleh pengguna.
+**Siapa saja yang bisa memakai aplikasi?** Tiga peran: pelanggan (berbelanja), karyawan (mengelola pesanan dan produk), dan owner (dashboard, laporan, AI, kelola akun).
 
 **Di mana data saya disimpan?** Di Supabase (autentikasi dan database). Kata sandi tidak disimpan di perangkat.
 
@@ -550,6 +512,8 @@ Aksi pada satu akun
 - **Pemulihan kata sandi** hanya lewat owner.
 - Rekomendasi per pelanggan dihitung lewat skrip yang dijalankan tim, bukan otomatis pada setiap interaksi. Produk Terpopuler diperbarui oleh database.
 - Pemeriksaan umur berdasarkan tanggal lahir dan pernyataan yang diisi pengguna sendiri, belum verifikasi identitas.
+- Tidak ada pemberitahuan bahwa suatu akun pelanggan telah dinonaktifkan oleh owner.
+- Beberapa langkah dan penanganan kegagalan ditandai **[belum uji]**: tim belum mencobanya di APK versionCode 4.
 
 ---
 
