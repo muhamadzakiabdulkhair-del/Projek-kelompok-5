@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Modal,
@@ -21,7 +21,9 @@ import { tabsForRole } from "@/constants/navigation";
 import { colors, font, radius, spacing } from "@/constants/palette";
 import { type Product } from "@/data/products";
 import { fetchProducts } from "@/services/productService";
+import { fetchOrders } from "@/services/orderService";
 import { useAuth } from "@/context/auth";
+import type { Order } from "@/data/orders";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -62,89 +64,12 @@ type ProductSummary = {
 };
 
 type DashboardData = {
-  saldoKas: number;
   omzet: number;
-  lababruto: number;
-  biayaOperasional: number;
   volumeTerjual: number;
-  piutang: number;
+  jumlahPesanan: number;
+  menungguBayar: number;
   grafik: number[];
   produk: ProductSummary[];
-};
-
-// ─── Dummy data ───────────────────────────────────────────────────────────────
-
-const statsData: Record<string, DashboardData> = {
-  "2026-10": {
-    saldoKas: 2200000,
-    omzet: 59000000,
-    lababruto: 8000000,
-    biayaOperasional: 350000,
-    volumeTerjual: 5000,
-    piutang: 0,
-    grafik: [
-      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4800, 200, 0, 0, 0, 0,
-      0, 0, 0, 0, 0, 0, 0, 0,
-    ],
-    produk: [
-      {
-        name: "Uwell Caliburn G2",
-        volume: 2000,
-        omzet: 25000000,
-        laba: 2000000,
-      },
-      {
-        name: "Vaporesso XROS 3",
-        volume: 2000,
-        omzet: 24000000,
-        laba: 4000000,
-      },
-      {
-        name: "Liquid Strawberry",
-        volume: 1000,
-        omzet: 10000000,
-        laba: 2000000,
-      },
-    ],
-  },
-  "2026-09": {
-    saldoKas: 1800000,
-    omzet: 42000000,
-    lababruto: 6500000,
-    biayaOperasional: 300000,
-    volumeTerjual: 3800,
-    piutang: 500000,
-    grafik: [
-      0, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 200, 0, 0, 0, 0, 0, 1200, 800, 0, 0, 0,
-      0, 0, 0, 0, 0, 0, 0, 0, 0,
-    ],
-    produk: [
-      {
-        name: "Uwell Caliburn G2",
-        volume: 1500,
-        omzet: 18000000,
-        laba: 1500000,
-      },
-      {
-        name: "Vaporesso XROS 3",
-        volume: 1500,
-        omzet: 16000000,
-        laba: 3000000,
-      },
-      { name: "Coil Replacement", volume: 800, omzet: 8000000, laba: 2000000 },
-    ],
-  },
-};
-
-const emptyData: DashboardData = {
-  saldoKas: 0,
-  omzet: 0,
-  lababruto: 0,
-  biayaOperasional: 0,
-  volumeTerjual: 0,
-  piutang: 0,
-  grafik: [],
-  produk: [],
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -373,6 +298,23 @@ export default function AdminDashboard() {
       .finally(() => setLoadingDb(false));
   }, []);
 
+  // ── Data pesanan dari Supabase ─────────────────────────────────────────────
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [loadingOrders, setLoadingOrders] = useState(true);
+
+  const muatOrders = useCallback(async () => {
+    setLoadingOrders(true);
+    try {
+      setOrders(await fetchOrders());
+    } catch {
+      setOrders([]);
+    } finally {
+      setLoadingOrders(false);
+    }
+  }, []);
+
+  useEffect(() => { muatOrders(); }, [muatOrders]);
+
   // Statistik stok dihitung dari Supabase
   const aktif = dbProducts.filter((p) => p.isActive !== false);
   const stokHabis = aktif.filter((p) => p.stock <= 0).length;
@@ -382,12 +324,10 @@ export default function AdminDashboard() {
   const modalStok = aktif.reduce((s, p) => s + p.purchasePrice * p.stock, 0);
   const potensiLaba = nilaiStok - modalStok;
 
-  // Periode aktif: "YYYY-MM-DD" format tapi kita cuma pakai year+month
-  // Simpan sebagai "YYYY-MM-01" supaya bisa pakai DatePickerInput
+  // Periode aktif
   const initDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-01`;
   const [pickedDate, setPickedDate] = useState<string | null>(initDate);
 
-  // Derive period key dari pickedDate
   const activePeriod = pickedDate
     ? getPeriodKey(
         Number(pickedDate.split("-")[1]),
@@ -395,9 +335,82 @@ export default function AdminDashboard() {
       )
     : getPeriodKey(today.getMonth() + 1, today.getFullYear());
 
-  const data = statsData[activePeriod] ?? emptyData;
-  const hasData = Boolean(statsData[activePeriod]);
   const days = getJumlahHari(activePeriod);
+  const [activeYear, activeMonth] = activePeriod.split("-").map(Number);
+
+  // ── Hitung statistik penjualan dari orders nyata ──────────────────────────
+  const ordersFiltered = orders.filter((o) => {
+    // Filter berdasarkan periode — pakai created_at yang sudah diformat ke "DD MMM YYYY"
+    // Kita cek dengan membandingkan bulan dan tahun dari date string
+    const d = new Date(o.date);
+    // Kalau date sudah dalam format "1 Nov 2026", parse manual
+    const parts = o.date.split(" ");
+    if (parts.length === 3) {
+      const bulanMap: Record<string, number> = {
+        Jan: 1, Feb: 2, Mar: 3, Apr: 4, Mei: 5, Jun: 6,
+        Jul: 7, Agu: 8, Sep: 9, Okt: 10, Nov: 11, Des: 12,
+      };
+      const bln = bulanMap[parts[1]] ?? 0;
+      const thn = Number(parts[2]);
+      return bln === activeMonth && thn === activeYear;
+    }
+    return d.getMonth() + 1 === activeMonth && d.getFullYear() === activeYear;
+  });
+
+  const omzet = ordersFiltered
+    .filter((o) => o.status !== "Menunggu Bayar")
+    .reduce((s, o) => s + o.total, 0);
+
+  const menungguBayar = ordersFiltered.filter(
+    (o) => o.status === "Menunggu Bayar",
+  ).length;
+
+  // Grafik: total per tanggal
+  const grafik = Array(days).fill(0) as number[];
+  ordersFiltered.forEach((o) => {
+    const tgl = Number(o.date.split(" ")[0]) - 1;
+    if (tgl >= 0 && tgl < days) grafik[tgl] += o.total;
+  });
+
+  // Volume terjual: hitung dari string items "Produk ×N, ..."
+  const volumeTerjual = ordersFiltered.reduce((s, o) => {
+    const matches = o.items.match(/×(\d+)/g) ?? [];
+    return s + matches.reduce((t, m) => t + Number(m.replace("×", "")), 0);
+  }, 0);
+
+  // Ringkasan per produk
+  const produkMap: Record<string, { volume: number; omzet: number }> = {};
+  ordersFiltered
+    .filter((o) => o.status !== "Menunggu Bayar")
+    .forEach((o) => {
+      const parts = o.items.split(", ");
+      parts.forEach((part) => {
+        const match = part.match(/^(.+)\s×(\d+)$/);
+        if (!match) return;
+        const nama = match[1].trim();
+        const qty = Number(match[2]);
+        // Cari harga dari produk
+        const produk = dbProducts.find((p) => p.name === nama);
+        const harga = produk?.price ?? 0;
+        if (!produkMap[nama]) produkMap[nama] = { volume: 0, omzet: 0 };
+        produkMap[nama].volume += qty;
+        produkMap[nama].omzet += harga * qty;
+      });
+    });
+
+  const produkSummary: ProductSummary[] = Object.entries(produkMap)
+    .sort((a, b) => b[1].omzet - a[1].omzet)
+    .slice(0, 5)
+    .map(([name, v]) => {
+      const produk = dbProducts.find((p) => p.name === name);
+      const laba = produk
+        ? (produk.price - produk.purchasePrice) * v.volume
+        : 0;
+      return { name, volume: v.volume, omzet: v.omzet, laba };
+    });
+
+  const hasData = ordersFiltered.length > 0;
+  const loading = loadingDb || loadingOrders;
 
   type StatCard = {
     label: string;
@@ -410,52 +423,36 @@ export default function AdminDashboard() {
 
   const statCards: StatCard[] = [
     {
-      label: "Saldo Kas Brangkas",
-      value: rupiah(data.saldoKas),
-      icon: "wallet-outline",
-      bg: "#E8F5EE",
-      iconBg: "#C2E8D2",
-      iconColor: GREEN,
-    },
-    {
-      label: "Omzet Penjualan Bulan Ini",
-      value: rupiah(data.omzet),
+      label: "Omzet Penjualan",
+      value: rupiah(omzet),
       icon: "trending-up-outline",
       bg: "#EAF3FF",
       iconBg: "#BDD8FA",
       iconColor: "#1D5FB8",
     },
     {
-      label: "Laba Bruto Bulan Ini",
-      value: rupiah(data.lababruto),
-      icon: "bar-chart-outline",
-      bg: "#EEF9F2",
-      iconBg: "#B8E8CA",
-      iconColor: GREEN,
-    },
-    {
-      label: "Biaya Operasional",
-      value: rupiah(data.biayaOperasional),
-      icon: "receipt-outline",
-      bg: "#FDFBEE",
-      iconBg: "#F0E8A0",
-      iconColor: colors.warning,
-    },
-    {
-      label: "Volume Terjual Bulan Ini",
-      value: `${data.volumeTerjual.toLocaleString("id-ID")} unit`,
+      label: "Volume Terjual",
+      value: `${volumeTerjual.toLocaleString("id-ID")} unit`,
       icon: "cube-outline",
       bg: "#F0EEF9",
       iconBg: "#D4C8F0",
       iconColor: "#7B5EA7",
     },
     {
-      label: "Piutang Belum Lunas",
-      value: rupiah(data.piutang),
-      icon: "people-outline",
-      bg: "#FFF0F0",
-      iconBg: "#FAD0D0",
-      iconColor: colors.danger,
+      label: "Total Pesanan",
+      value: `${ordersFiltered.length} pesanan`,
+      icon: "receipt-outline",
+      bg: "#EEF9F2",
+      iconBg: "#B8E8CA",
+      iconColor: GREEN,
+    },
+    {
+      label: "Menunggu Pembayaran",
+      value: `${menungguBayar} pesanan`,
+      icon: "time-outline",
+      bg: "#FDFBEE",
+      iconBg: "#F0E8A0",
+      iconColor: colors.warning,
     },
   ];
 
@@ -543,7 +540,7 @@ export default function AdminDashboard() {
         <View style={s.stokSectionHeader}>
           <Ionicons name="cube-outline" size={16} color={GREEN} />
           <Text style={s.sectionTitle}>Statistik Stok Saat Ini</Text>
-          {loadingDb && (
+          {loading && (
             <ActivityIndicator
               size="small"
               color={GREEN}
@@ -632,7 +629,7 @@ export default function AdminDashboard() {
             <Text style={s.legendText}>Volume Terjual (unit)</Text>
           </View>
           {hasData ? (
-            <BarChart data={data.grafik} days={days} />
+            <BarChart data={grafik} days={days} />
           ) : (
             <View style={s.emptyChart}>
               <Ionicons name="bar-chart-outline" size={30} color="#A8BDB0" />
@@ -649,7 +646,7 @@ export default function AdminDashboard() {
             <Ionicons name="list-outline" size={18} color={GREEN} />
             <Text style={s.sectionTitle}>Ringkasan per Produk</Text>
           </View>
-          {data.produk.length > 0 ? (
+          {produkSummary.length > 0 ? (
             <View style={s.table}>
               <View style={[s.tableRow, s.tableHead]}>
                 <Text style={[s.cell, s.cellWide, s.headText]}>PRODUK</Text>
@@ -657,7 +654,7 @@ export default function AdminDashboard() {
                 <Text style={[s.cell, s.cellNum, s.headText]}>OMZET</Text>
                 <Text style={[s.cell, s.cellNum, s.headText]}>LABA</Text>
               </View>
-              {data.produk.map((p, i) => (
+              {produkSummary.map((p, i) => (
                 <View
                   key={p.name}
                   style={[s.tableRow, i % 2 === 1 && s.tableAlt]}

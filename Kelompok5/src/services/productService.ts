@@ -42,7 +42,7 @@ export function rowToProduct(row: ProductRow): Product {
     rating: 0,
     reviews: 0,
     description: row.deskripsi ?? "",
-    image: CATEGORY_IMAGES[category] ?? CATEGORY_IMAGES["Aksesori"],
+    image: CATEGORY_IMAGES[category] ?? CATEGORY_IMAGES["Aksesoris"],
     fotoUrl: row.foto_url ?? null,
   };
 }
