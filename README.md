@@ -446,6 +446,7 @@ Edge Function `buat-karyawan` ada di `Kelompok5/supabase/functions/buat-karyawan
 - [Laporan Praktikum Pertemuan 10](<Laporan Praktikum ptmn10.md>)
 - [Perbaikan UTS](PerbaikanUTS.md)
 - [Bukti Penambahan Produk](penambahan_produk.md)
+- [[User Guide, Skrip Video demo, dan Aplikasi](https://drive.google.com/drive/folders/1h-RYYNf2GFQfFlHaMoUpB8GDd_QJxSK-)]
 ### Persyaratan
 
 - Node.js
