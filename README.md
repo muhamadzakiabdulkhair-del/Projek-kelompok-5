@@ -9,6 +9,9 @@ VapeStore adalah aplikasi mobile untuk toko vape yang dikembangkan oleh **Kelomp
 Pemrograman Mobile. Satu aplikasi melayani tiga jenis akun: **pelanggan** yang berbelanja, **karyawan** yang memproses
 pesanan, dan **owner** yang mengelola produk, akun pengguna, dan laporan. Data produk, pesanan, akun, dan notifikasi
 tersimpan di **Supabase**, sehingga perubahan dari satu pengguna langsung bisa dilihat pengguna lain.
+Untuk link aplikasi, dokumen ada pada link berikut:
+https://drive.google.com/drive/folders/1h-RYYNf2GFQfFlHaMoUpB8GDd_QJxSK-?usp=sharing
+
 
 ## Daftar Isi
 
